@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "links": {
+    "bc61834f-660c-4911-a5a0-a92870adba5a": {
+      "id": "bc61834f-660c-4911-a5a0-a92870adba5a",
+      "tokenHash": "8e40fda0a0902a22590315126009427046be41c01289593667e34c1ceaa73dd0",
+      "creatorHash": "3b2ea7549bca091edf56ecfe8fcf41b0feff8c51cdc579d2235ba15aee3535c2",
+      "createdAt": "2026-11-23T23:08:10.973Z",
+      "expiresAt": "2026-11-23T23:18:10.973Z",
+      "status": "used",
+      "usedAt": "2026-11-23T23:08:10.980Z",
+      "revokedAt": null,
+      "webSessionId": "71043ccd-4d0f-4e73-88a0-028ee0a9eea2"
+    }
+  },
+  "sessions": {
+    "71043ccd-4d0f-4e73-88a0-028ee0a9eea2": {
+      "id": "71043ccd-4d0f-4e73-88a0-028ee0a9eea2",
+      "sessionHash": "b2c3c413816ba746c90f18f5578e24faa57eea57b8360c6cf93cbae21fa166bc",
+      "linkId": "bc61834f-660c-4911-a5a0-a92870adba5a",
+      "createdAt": "2026-11-23T23:08:10.980Z",
+      "expiresAt": "2026-11-24T00:08:10.980Z",
+      "revoked": false
+    }
+  },
+  "licenses": {}
+}

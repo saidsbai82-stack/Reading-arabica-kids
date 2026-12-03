@@ -1,0 +1,8 @@
+{
+  "name": "لعبة القراءة التفاعلية",
+  "description": "لعبة تعليمية تفاعلية مشوقة لتعليم قراءة الحروف العربية بالحركات القصيرة، المدود، التنوين، المقاطع الصوتية، والكلمات مع النطق والتقييم.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
