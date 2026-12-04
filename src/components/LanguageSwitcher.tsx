@@ -3,10 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Globe, Check } from 'lucide-react';
 import { LANGUAGE_OPTIONS } from '../i18n/translations';
 import { useLanguage } from '../i18n/LanguageContext';
+import { CenteredPopup } from './CenteredPopup';
 
 interface LanguageSwitcherProps {
   buttonClassName?: string;
@@ -19,24 +20,10 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
 }) => {
   const { lang, setLang, t } = useLanguage();
   const [open, setOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleOutside = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    if (open) {
-      document.addEventListener('mousedown', handleOutside);
-    }
-    return () => document.removeEventListener('mousedown', handleOutside);
-  }, [open]);
-
   const currentOpt = LANGUAGE_OPTIONS.find((o) => o.code === lang) || LANGUAGE_OPTIONS[0];
 
   return (
-    <div className="relative" ref={menuRef}>
+    <div>
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
@@ -53,8 +40,22 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         </span>
       </button>
 
-      {open && (
-        <div className="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-50 w-44 bg-white dark:bg-slate-900 border-2 border-amber-300 dark:border-amber-600/70 rounded-2xl p-1.5 shadow-2xl animate-fadeIn space-y-1">
+      <CenteredPopup open={open} onClose={() => setOpen(false)} widthClassName="w-64">
+        <div className="flex items-center justify-between pb-2 mb-2 border-b border-amber-100 dark:border-slate-800">
+          <span className="text-xs font-black text-amber-950 dark:text-amber-300 flex items-center gap-1.5">
+            <Globe className="w-4 h-4 text-amber-600" />
+            <span>{t.languageMenuTitle}</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="text-xs text-slate-400 hover:text-slate-700 p-0.5 cursor-pointer"
+            aria-label="Close"
+          >
+            ✕
+          </button>
+        </div>
+        <div className="space-y-1">
           {LANGUAGE_OPTIONS.map((opt) => {
             const active = opt.code === lang;
             return (
@@ -80,7 +81,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
             );
           })}
         </div>
-      )}
+      </CenteredPopup>
     </div>
   );
 };

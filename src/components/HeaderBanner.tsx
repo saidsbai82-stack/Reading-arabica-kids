@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   Volume2,
   VolumeX,
@@ -25,6 +25,7 @@ import { Student, isPhotoUrl } from '../data/studentStorage';
 import { soundManager } from '../utils/audioSystem';
 import { useLanguage } from '../i18n/LanguageContext';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { CenteredPopup } from './CenteredPopup';
 
 interface HeaderBannerProps {
   currentLetter: LetterData;
@@ -89,25 +90,6 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
   const { t } = useLanguage();
   const [isAudioMenuOpen, setIsAudioMenuOpen] = useState(false);
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
-  const audioMenuRef = useRef<HTMLDivElement>(null);
-  const accountMenuRef = useRef<HTMLDivElement>(null);
-
-  // Close popovers on outside click
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (audioMenuRef.current && !audioMenuRef.current.contains(e.target as Node)) {
-        setIsAudioMenuOpen(false);
-      }
-      if (accountMenuRef.current && !accountMenuRef.current.contains(e.target as Node)) {
-        setIsAccountMenuOpen(false);
-      }
-    };
-    if (isAudioMenuOpen || isAccountMenuOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isAudioMenuOpen, isAccountMenuOpen]);
-
   const progressPercent = totalItems > 0 ? Math.round(((currentIndex + 1) / totalItems) * 100) : 0;
 
   // Uniform "bubble" styling for ALL top icons (white, glossy, thick ledge)
@@ -220,7 +202,7 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
         </button>
 
         {/* 6. Audio & Speed */}
-        <div className="sm:relative" ref={audioMenuRef}>
+        <div>
           <button
             onClick={() => {
               soundManager.playClick();
@@ -237,8 +219,7 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
             )}
           </button>
 
-          {isAudioMenuOpen && (
-            <div className="absolute top-full max-sm:top-auto mt-2 left-1/2 -translate-x-1/2 z-50 w-64 max-w-[calc(100vw-1.5rem)] bg-white dark:bg-slate-900 border-4 border-white dark:border-slate-600 rounded-3xl p-4 shadow-2xl animate-fadeIn">
+          <CenteredPopup open={isAudioMenuOpen} onClose={() => setIsAudioMenuOpen(false)}>
               <div className="flex items-center justify-between pb-2 border-b border-amber-100 dark:border-slate-800">
                 <span className="text-xs font-black text-amber-950 dark:text-amber-300 flex items-center gap-1.5">
                   <Gauge className="w-4 h-4 text-amber-600" />
@@ -293,8 +274,7 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
                   </div>
                 </div>
               )}
-            </div>
-          )}
+          </CenteredPopup>
         </div>
 
         {/* 7. Help */}
@@ -348,7 +328,7 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
           </button>
         ) : (
           onSignOut && (
-            <div className="sm:relative" ref={accountMenuRef}>
+            <div>
               <button
                 onClick={() => {
                   soundManager.playClick();
@@ -361,8 +341,8 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
                 <UserCheck className="w-5 h-5 sm:w-6 sm:h-6 text-blue-700 dark:text-blue-400 stroke-[2.5]" />
               </button>
 
-              {isAccountMenuOpen && (
-                <div className="absolute top-full max-sm:top-auto mt-2 left-1/2 -translate-x-1/2 z-50 w-64 max-w-[calc(100vw-1.5rem)] bg-white dark:bg-slate-900 border-4 border-white dark:border-slate-600 rounded-3xl p-4 shadow-2xl animate-fadeIn space-y-2.5">
+              <CenteredPopup open={isAccountMenuOpen} onClose={() => setIsAccountMenuOpen(false)}>
+                <div className="space-y-2.5">
                   <div className="border-b border-amber-100 dark:border-slate-800 pb-2 text-start">
                     <div className="text-xs font-black text-amber-950 dark:text-amber-300 truncate">
                       {userDisplayName || t.header.googleAccountFallback}
@@ -398,7 +378,7 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
                     <span>{t.header.signOutBtn}</span>
                   </button>
                 </div>
-              )}
+              </CenteredPopup>
             </div>
           )
         )}
