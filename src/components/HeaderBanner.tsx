@@ -122,9 +122,9 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
   `;
 
   return (
-    <header className="relative w-full pt-3 pb-2 px-3 sm:px-6 flex flex-col items-center">
+    <header className="relative z-40 w-full pt-3 pb-2 px-3 sm:px-6 flex flex-col items-center">
       {/* TOP ROW: Pure Icons Only */}
-      <div className="kid-panel w-full max-w-4xl rounded-[2.25rem] px-3 sm:px-5 py-3 flex items-center justify-center gap-2.5 sm:gap-3.5 mb-4 flex-wrap anim-pop">
+      <div className="kid-panel relative z-20 w-full max-w-4xl rounded-[2.25rem] px-3 sm:px-5 py-3 flex items-center justify-center gap-2.5 sm:gap-3.5 mb-4 flex-wrap anim-pop">
         {/* 1. Target Letter */}
         <button
           onClick={() => {
@@ -220,7 +220,7 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
         </button>
 
         {/* 6. Audio & Speed */}
-        <div className="relative" ref={audioMenuRef}>
+        <div className="sm:relative" ref={audioMenuRef}>
           <button
             onClick={() => {
               soundManager.playClick();
@@ -238,7 +238,7 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
           </button>
 
           {isAudioMenuOpen && (
-            <div className="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-50 w-64 bg-white dark:bg-slate-900 border-4 border-white dark:border-slate-600 rounded-3xl p-4 shadow-2xl animate-fadeIn">
+            <div className="absolute top-full max-sm:top-auto mt-2 left-1/2 -translate-x-1/2 z-50 w-64 max-w-[calc(100vw-1.5rem)] bg-white dark:bg-slate-900 border-4 border-white dark:border-slate-600 rounded-3xl p-4 shadow-2xl animate-fadeIn">
               <div className="flex items-center justify-between pb-2 border-b border-amber-100 dark:border-slate-800">
                 <span className="text-xs font-black text-amber-950 dark:text-amber-300 flex items-center gap-1.5">
                   <Gauge className="w-4 h-4 text-amber-600" />
@@ -348,7 +348,7 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
           </button>
         ) : (
           onSignOut && (
-            <div className="relative" ref={accountMenuRef}>
+            <div className="sm:relative" ref={accountMenuRef}>
               <button
                 onClick={() => {
                   soundManager.playClick();
@@ -362,7 +362,7 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
               </button>
 
               {isAccountMenuOpen && (
-                <div className="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-50 w-64 bg-white dark:bg-slate-900 border-4 border-white dark:border-slate-600 rounded-3xl p-4 shadow-2xl animate-fadeIn space-y-2.5">
+                <div className="absolute top-full max-sm:top-auto mt-2 left-1/2 -translate-x-1/2 z-50 w-64 max-w-[calc(100vw-1.5rem)] bg-white dark:bg-slate-900 border-4 border-white dark:border-slate-600 rounded-3xl p-4 shadow-2xl animate-fadeIn space-y-2.5">
                   <div className="border-b border-amber-100 dark:border-slate-800 pb-2 text-start">
                     <div className="text-xs font-black text-amber-950 dark:text-amber-300 truncate">
                       {userDisplayName || t.header.googleAccountFallback}

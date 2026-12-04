@@ -606,6 +606,23 @@ function ReadingGameWorkspace({
     return () => clearTimeout(timer);
   }, [unlockedBadgeToast]);
 
+  // Escape closes whichever window is open
+  useEffect(() => {
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setIsLetterDrawerOpen(false);
+      setIsMissedModalOpen(false);
+      setIsProgressModalOpen(false);
+      setIsSettingsModalOpen(false);
+      setIsStudentModalOpen(false);
+      setIsHelpModalOpen(false);
+      setIsVoiceStudioOpen(false);
+      setIsFontModalOpen(false);
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, []);
+
   // Keyboard accessibility shortcuts (Right/Left arrows, Space)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
