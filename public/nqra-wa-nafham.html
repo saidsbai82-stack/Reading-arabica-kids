@@ -242,22 +242,23 @@ a{color:inherit}
  .bump{animation:bump .6s cubic-bezier(.2,1.6,.4,1)}
  @keyframes bump{40%{scale:1.25;rotate:-4deg}}
 }
-.embed .brand,.embed a.snd{display:none}
-html.embed{padding-top:0;padding-bottom:0}
-.embed body{background:transparent}
-.embed body::before{display:none}
-.embed .top{background:transparent;position:static}
+.hdr-start{display:flex;align-items:center;gap:10px;min-width:0}
+.backl{display:inline-flex;align-items:center;gap:6px;height:48px;padding:0 18px 0 14px;border-radius:999px;background:linear-gradient(#63c6fc,#1e90da);color:#fff;font:800 17px/1 var(--ui);text-decoration:none;white-space:nowrap;box-shadow:0 5px 0 #0f6aa6,0 0 0 3px #fff;position:relative;top:0;transition:top .08s,box-shadow .08s,filter .15s;-webkit-tap-highlight-color:transparent}
+.backl:hover{filter:brightness(1.06)}
+.backl:active{top:4px;box-shadow:0 1px 0 #0f6aa6,0 0 0 3px #fff}
+.backl:focus-visible{outline:3px solid #fbd53a;outline-offset:3px}
+@media (max-width:560px){.backl{width:48px;padding:0;justify-content:center}.backl span{display:none}}
+@media (prefers-reduced-motion:no-preference){.backl svg{animation:nudge 1.8s ease-in-out infinite}@keyframes nudge{50%{translate:4px 0}}}
 </style>
-<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');</script>
 
 <main id="app" dir="rtl" lang="ar">
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="#home" aria-label="الصفحة الرئيسية">
+      <div class="hdr-start"><a class="backl" href="/" aria-label="العودة إلى قراءة الحروف"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>قراءة الحروف</span></a><a class="brand" href="#home" aria-label="الصفحة الرئيسية">
         <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/></svg></span>
         <span>نَقْرَأُ وَنَفْهَمُ</span>
-      </a>
-      <div class="hdr-right"><a class="snd" href="/" aria-label="العودة إلى تعلّم الحروف" title="العودة"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="snd" id="snd" type="button"></button><div class="score-pill" id="hdr-stars" aria-label="مجموع النجوم"></div></div>
+      </a></div>
+      <div class="hdr-right"><button class="snd" id="snd" type="button"></button><div class="score-pill" id="hdr-stars" aria-label="مجموع النجوم"></div></div>
     </div>
   </header>
   <div id="view"></div>
