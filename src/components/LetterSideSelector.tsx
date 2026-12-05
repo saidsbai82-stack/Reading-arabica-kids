@@ -114,12 +114,12 @@ export const LetterSideSelector: React.FC<LetterSideSelectorProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-3 gap-1.5">
             <button
               onClick={() => {
                 onSelectMode('syllable');
               }}
-              className={`py-2 px-2 rounded-2xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-center ${
+              className={`py-2 px-1 rounded-2xl text-[11px] sm:text-xs leading-tight font-extrabold flex items-center justify-center min-h-[44px] transition cursor-pointer text-center ${
                 currentMode === 'syllable'
                   ? 'btn-tactile-yellow text-amber-950'
                   : 'bg-sky-50 hover:bg-amber-100 text-slate-700 border-2 border-sky-100 shadow-[0_3px_0_#cfe8fa] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none'
@@ -131,7 +131,7 @@ export const LetterSideSelector: React.FC<LetterSideSelectorProps> = ({
               onClick={() => {
                 onSelectMode('word');
               }}
-              className={`py-2 px-2 rounded-2xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-center ${
+              className={`py-2 px-1 rounded-2xl text-[11px] sm:text-xs leading-tight font-extrabold flex items-center justify-center min-h-[44px] transition cursor-pointer text-center ${
                 currentMode === 'word'
                   ? 'btn-tactile-red text-white'
                   : 'bg-sky-50 hover:bg-amber-100 text-slate-700 border-2 border-sky-100 shadow-[0_3px_0_#cfe8fa] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none'
@@ -139,6 +139,12 @@ export const LetterSideSelector: React.FC<LetterSideSelectorProps> = ({
             >
               {t.letterSelector.skillWord}
             </button>
+            <a
+              href="/nqra-wa-nafham.html"
+              className="py-2 px-1 rounded-2xl text-[11px] sm:text-xs leading-tight font-extrabold flex items-center justify-center min-h-[44px] text-center transition cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-100 shadow-[0_3px_0_#bfe8d2] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none"
+            >
+              {t.letterSelector.skillTexts}
+            </a>
           </div>
         </div>
 
@@ -261,13 +267,6 @@ export const LetterSideSelector: React.FC<LetterSideSelectorProps> = ({
           )}
         </div>
 
-        {/* Texts reading entry */}
-        <a
-          href="/nqra-wa-nafham.html"
-          className="mt-2 block w-full py-2.5 px-3 rounded-2xl text-sm font-extrabold text-center text-white btn-tactile-green cursor-pointer"
-        >
-          {t.letterSelector.skillTexts}
-        </a>
       </aside>
     </>
   );
