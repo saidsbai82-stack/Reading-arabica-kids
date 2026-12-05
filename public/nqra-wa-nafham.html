@@ -1,0 +1,924 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>نقرأ ونفهم</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@500;600;700&display=swap">
+<style>
+/* Layout concept: bright kids' world. Sky-blue page with clouds and green hills, one royal-blue hero card with a yellow 3D button,
+   saturated lesson tiles with a darker lip underneath, white chunky answer buttons. Single bright theme by design. */
+:root{
+  --bg:#e4f4fd; --sky:#bfe6fb; --surface:#f1f8fd; --hair:#cfe6f5; --hair-strong:#b3d3e8;
+  --ink:#0e3a63; --text:#1d4468; --muted:#4f7391; --faint:#6f8da6;
+  --blue:#2b57d6; --blue-top:#3b6cf0; --blue-lip:#17307f;
+  --yellow:#fbd53a; --yellow-top:#ffe45e; --yellow-lip:#d9a20b; --on-yellow:#3b2a00;
+  --primary:#2b57d6; --primary-ink:#2b57d6; --on-primary:#ffffff;
+  --ok-bg:#d8f8e1; --ok-ink:#0f6a31; --ok-line:#22c55e; --ok-lip:#15803d;
+  --bad-bg:#ffe3e3; --bad-ink:#a61e1e; --bad-line:#ef4444; --bad-lip:#b91c1c;
+  --t1:#ffe6d0; --t2:#ece0fb; --t3:#d9f6e2; --t4:#ece4fb; --t5:#d6edfb; --t6:#fff3c2; --tink:#0e3a63;
+  --pill:rgba(255,255,255,.28); --tagp-bg:#e3dcfb; --tagp-ink:#4c2a9a;
+  --star-on:#fbbf24; --star-line:#c98a06; --tile:#fffdf8;
+  --shadow-card:0 4px 0 rgba(14,58,99,.10);
+  --ui:"Baloo Bhaijaan 2","Cairo",system-ui,"Segoe UI",Tahoma,Arial,sans-serif;
+  --read:"Cairo","Baloo Bhaijaan 2","Noto Naskh Arabic","Geeza Pro",Tahoma,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#bfe6fb 0,#e4f4fd 560px) no-repeat,#e4f4fd;color:var(--text);font:500 17px/1.6 var(--ui);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:#bfe6fb}
+button{font-family:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:4px solid #ff8a00;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.narrow{max-width:800px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#bfe6fb}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;color:var(--ink);background:#fff;border-radius:999px;padding:6px 18px 6px 8px;box-shadow:0 4px 0 #a5cde6}
+.logo{width:38px;height:38px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff}
+.score-pill{display:flex;align-items:center;gap:8px;font-weight:800;font-size:24px;line-height:1;color:var(--on-yellow);background:linear-gradient(var(--yellow-top),var(--yellow));border-radius:999px;padding:8px 18px 8px 14px;box-shadow:0 5px 0 var(--yellow-lip),0 0 0 4px #fff;font-variant-numeric:tabular-nums}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 24px;border-radius:20px;border:0;font:700 19px/1.3 var(--ui);cursor:pointer;text-decoration:none;position:relative;top:0;transition:top .08s,box-shadow .08s}
+.btn:active:not(:disabled){top:4px}
+.btn-primary{background:linear-gradient(var(--yellow-top),var(--yellow));color:var(--on-yellow);box-shadow:0 5px 0 var(--yellow-lip)}
+.btn-primary:active:not(:disabled){box-shadow:0 1px 0 var(--yellow-lip)}
+.btn-primary:disabled{background:#dfe9f0;color:#8aa2b4;box-shadow:0 5px 0 #c3d3de;cursor:not-allowed}
+.btn-line{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--hair-strong)}
+.btn-line:active:not(:disabled){box-shadow:0 1px 0 var(--hair-strong)}
+.btn-line:disabled{opacity:.5;cursor:not-allowed}
+.btn-ghost{background:#fff;color:var(--ink);min-height:46px;padding:6px 16px;border-radius:16px;font-size:17px;box-shadow:0 4px 0 var(--hair-strong)}
+.btn-ghost:active:not(:disabled){top:3px;box-shadow:0 1px 0 var(--hair-strong)}
+.btn-ghost:disabled{opacity:.45;cursor:not-allowed}
+.btn-ghost[aria-pressed="true"]{background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue-lip)}
+
+/* home */
+.homewrap{position:relative}
+.skyfx{position:absolute;inset:0 0 auto 0;height:340px;overflow:hidden;pointer-events:none;z-index:0}
+.cloud{position:absolute;display:block;width:130px;height:46px;border-radius:999px;background:#fff;box-shadow:0 6px 0 #cfe9f8}
+.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:#fff}
+.cloud::before{left:22px;top:-24px;width:58px;height:58px}
+.cloud::after{left:58px;top:-34px;width:70px;height:70px}
+.c1{left:-30px;top:92px}
+.c2{right:-40px;top:200px;transform:scale(.8)}
+.hero3d{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;grid-template-areas:"txt art" "cta cta";gap:14px 16px;align-items:center;margin-top:6px;padding:clamp(18px,4vw,30px);border-radius:34px;color:#fff;background:linear-gradient(160deg,var(--blue-top) 0%,#2447c2 100%);box-shadow:0 10px 0 var(--blue-lip),0 26px 40px -14px rgba(23,48,127,.5)}
+.hero-txt{grid-area:txt;min-width:0}
+.hi{margin:0;font-weight:700;font-size:clamp(18px,4vw,22px);color:#dbe6ff}
+.big{margin:2px 0 0;font-weight:800;font-size:clamp(30px,7vw,46px);line-height:1.6}
+.big .num{color:#ffd83d;font-size:1.55em;line-height:1;text-shadow:0 4px 0 #b88a00;margin-inline-end:6px}
+.tag2{margin:0 0 12px;font-weight:600;font-size:clamp(17px,3.6vw,21px);color:#e9f0ff}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.stat{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 14px;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.hero-art{grid-area:art;position:relative;width:clamp(116px,26vw,200px);aspect-ratio:1}
+.bubble{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.16);border:4px solid rgba(255,255,255,.4);display:grid;place-items:center}
+.bubble .art{width:74%;height:74%;filter:drop-shadow(0 6px 0 rgba(0,0,0,.15))}
+.fl{position:absolute;display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18))}
+.fl .art{display:block}
+.f1{right:-10px;top:-8px;transform:rotate(14deg)}
+.f2{left:-12px;bottom:-6px;transform:rotate(-10deg)}
+.f3{left:-6px;top:-12px;transform:rotate(-14deg)}
+.cta3d{grid-area:cta;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:66px;border:0;border-radius:26px;background:linear-gradient(var(--yellow-top),var(--yellow));color:var(--on-yellow);font:800 clamp(18px,4.6vw,25px)/1.4 var(--ui);box-shadow:0 7px 0 var(--yellow-lip);cursor:pointer;padding:10px 20px;position:relative;top:0;transition:top .08s,box-shadow .08s}
+.cta3d:active{top:5px;box-shadow:0 2px 0 var(--yellow-lip)}
+.tip{position:relative;z-index:1;display:flex;align-items:center;gap:14px;margin-top:30px;padding:14px 20px;background:#fdf6c8;border:3px solid #fff;border-radius:26px;box-shadow:0 5px 0 #f1da79;color:#6b4e00;font-weight:700;font-size:clamp(16px,3.6vw,19px)}
+.tip svg{flex:none}
+.prog{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;background:#fff;border-radius:28px;padding:18px 24px;margin-top:22px;box-shadow:0 6px 0 #a9d0e8}
+.prog .txt{flex:1 1 240px;min-width:0}
+.prog b{font-size:22px;color:var(--ink);font-weight:800}
+.bar{height:16px;border-radius:999px;background:#dcecf7;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#22c55e);border-radius:999px;min-width:0}
+.h2{position:relative;display:flex;align-items:center;gap:12px;font-size:clamp(26px,5.5vw,36px);line-height:1.5;font-weight:800;margin:36px 0 4px;color:var(--ink)}
+.h2::before{content:"";flex:none;width:9px;height:36px;border-radius:6px;background:var(--blue)}
+.lead{margin:0 0 20px;color:var(--muted);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:18px}
+.t1{--c:#f97316;--lip:#b9500a;--pas:var(--t1)}
+.t2{--c:#a855f7;--lip:#7329b8;--pas:var(--t2)}
+.t3{--c:#22c55e;--lip:#15803d;--pas:var(--t3)}
+.t4{--c:#8b5cf6;--lip:#5b32b8;--pas:var(--t4)}
+.t5{--c:#38bdf8;--lip:#1b86b8;--pas:var(--t5)}
+.t6{--c:#fbbf24;--lip:#c98a06;--pas:var(--t6)}
+.lcard{position:relative;display:flex;flex-direction:column;gap:8px;padding:12px 12px 14px;border-radius:30px;background:var(--c);color:#fff;text-decoration:none;min-width:0;box-shadow:0 8px 0 var(--lip);top:0;transition:top .08s,box-shadow .08s}
+.lcard:active{top:6px;box-shadow:0 2px 0 var(--lip)}
+.t6.lcard{color:#3b2a00}
+.lbox{display:grid;place-items:center;height:112px;border-radius:24px;background:rgba(255,255,255,.3)}
+.lbox .art{width:84px;height:84px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.14))}
+.pill{align-self:flex-start;background:var(--pill);border-radius:999px;padding:1px 12px;font-size:14px;font-weight:700;margin-inline-start:4px}
+.lcard h3{margin:0 4px;font-size:21px;line-height:1.7;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.16)}
+.t6.lcard h3{text-shadow:none}
+.lfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:0 4px;font-size:15px;font-weight:700}
+.lcard .st-off{stroke:#fff;opacity:.85}
+.stars{display:inline-flex;gap:2px;direction:ltr}
+.next{background:var(--yellow);color:var(--on-yellow);font-size:13px;font-weight:800;border-radius:999px;padding:1px 12px}
+.st-on{fill:var(--star-on);stroke:var(--star-line)}
+.st-off{fill:none;stroke:var(--faint)}
+.foot{position:relative;z-index:1;margin-top:40px;padding-block:6px 0;color:var(--ink);font-size:16px;font-weight:600;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.hills{position:relative;z-index:0;margin-top:10px;line-height:0}
+.hills svg{display:block;width:100%;height:130px}
+
+/* lesson pages */
+.page{padding-block:18px 64px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:18px;font-weight:700;color:var(--ink);text-decoration:none;background:#fff;border-radius:999px;padding:6px 16px 6px 12px;min-height:44px;box-shadow:0 4px 0 #a5cde6}
+.tag{display:inline-block;background:var(--tagp-bg);color:var(--tagp-ink);border-radius:999px;padding:1px 14px;font-size:15px;font-weight:700}
+.title{margin:12px 0 16px;font-size:clamp(34px,8vw,50px);line-height:1.6;font-weight:800;color:var(--ink)}
+.card{background:#fff;border-radius:30px;box-shadow:0 7px 0 #a9d0e8}
+.read-card{padding:clamp(18px,4vw,32px)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;padding-bottom:16px;border-bottom:3px dotted var(--hair)}
+.passage{margin:0;font-family:var(--read);font-weight:600;font-size:var(--fs,32px);line-height:2.3;color:var(--ink);word-spacing:.1em}
+.vocab{margin-top:24px;border-radius:30px;background:var(--t4);color:var(--tink);padding:20px 22px 22px;box-shadow:0 6px 0 #cfc2ee}
+.vocab h2{margin:0 0 12px;font-size:23px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:20px;padding:6px 16px;font-family:var(--read);font-weight:700;font-size:21px;line-height:1.9;box-shadow:0 4px 0 #cfc2ee}
+.sw{width:20px;height:20px;border-radius:50%;border:2px solid var(--hair-strong);flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+
+/* quiz */
+.segs{display:flex;gap:6px;margin:10px 0 22px}
+.seg{flex:1;height:14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 3px #cfe6f5}
+.seg.done{background:#22c55e;box-shadow:none}
+.seg.cur{background:var(--yellow);box-shadow:none}
+.qcard{padding:clamp(18px,4vw,30px)}
+.prompt{font-family:var(--read);font-size:clamp(25px,5vw,32px);line-height:2.1;font-weight:700;color:var(--ink);margin:10px 0 18px}
+.opts{display:grid;gap:14px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:8px 20px;border:3px solid var(--hair);background:#fff;color:var(--ink);border-radius:24px;font-family:var(--read);font-weight:700;font-size:clamp(22px,4.5vw,27px);line-height:1.9;text-align:right;cursor:pointer;box-shadow:0 6px 0 var(--hair-strong);position:relative;top:0;transition:top .08s,box-shadow .08s}
+.opt:active:not(:disabled){top:5px;box-shadow:0 1px 0 var(--hair-strong)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-ink);box-shadow:0 6px 0 var(--ok-lip)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad-ink);box-shadow:0 6px 0 var(--bad-lip)}
+.opt.dim{opacity:.55}
+.opt svg{flex:none}
+.blank{display:inline-block;min-width:4.2em;margin-inline:.25em;padding-inline:.5em;text-align:center;border-bottom:4px dashed var(--blue);line-height:1.6}
+.blank.filled{border-bottom-style:solid;color:var(--ok-ink)}
+.fb{min-height:36px;margin:18px 0 0;font-weight:800;font-size:21px;display:flex;align-items:center;gap:8px}
+.fb.ok{color:var(--ok-ink)}
+.fb.bad{color:var(--bad-ink)}
+.swatch{width:104px;height:104px;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 3px var(--hair-strong),0 6px 0 var(--hair-strong);margin:2px 0 20px}
+.scene{max-width:300px;margin:0 0 14px}
+.scene svg{display:block;width:100%;height:auto;background:#eef8fe;border:3px solid var(--hair);border-radius:24px}
+.line{min-height:90px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;border:4px dashed var(--hair-strong);border-radius:24px;margin-bottom:18px;background:#f6fbfe}
+.ph{color:var(--faint);font-size:16px;font-weight:600}
+.pool{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.wchip{font-family:var(--read);font-weight:700;font-size:clamp(22px,4.5vw,27px);line-height:1.8;padding:6px 20px;min-height:56px;border:3px solid var(--hair);background:#fff;color:var(--ink);border-radius:20px;cursor:pointer;box-shadow:0 5px 0 var(--hair-strong);position:relative;top:0}
+.wchip:active:not(.ok){top:4px;box-shadow:0 1px 0 var(--hair-strong)}
+.wchip.on{background:#e8defc;border-color:#a78bfa;color:#4c2a9a;box-shadow:0 5px 0 #8b6fe0}
+.wchip.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-ink);box-shadow:0 5px 0 var(--ok-lip);cursor:default}
+.reread{margin:0 0 18px}
+.reread .passage{font-size:26px;line-height:2.2;padding:16px 20px;background:#fff;border-radius:24px;margin-top:12px;box-shadow:0 5px 0 #a9d0e8}
+.qnum{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.qnum>span:last-child{font-weight:800;color:var(--ink);font-size:18px}
+
+/* illustrations */
+.tile{display:inline-grid;place-items:center;flex:none;background:var(--tile);border-radius:22px;box-shadow:0 5px 0 rgba(14,58,99,.14)}
+.tile .art{width:78%;height:78%;display:block}
+.banner{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:20px;border-radius:30px;margin-bottom:20px;background:var(--pas);box-shadow:0 6px 0 rgba(14,58,99,.14)}
+.banner .tile{width:92px;height:92px}
+.tile.qimg{width:112px;height:112px;margin:2px 0 10px}
+.opt .tile{width:58px;height:58px;border-radius:16px;box-shadow:none;border:2px solid var(--hair)}
+.olab{display:flex;align-items:center;gap:14px;min-width:0}
+.chip>.art{width:42px;height:42px;flex:none}
+.opt.big{min-height:78px}
+@media (max-width:480px){.banner .tile{width:76px;height:76px}}
+
+/* result */
+.result{text-align:center;padding:clamp(24px,6vw,48px) clamp(16px,4vw,32px)}
+.result .stars svg{width:60px;height:60px}
+.result h1{margin:14px 0 6px;font-size:clamp(30px,7vw,42px);line-height:1.5;font-weight:800;color:var(--ink)}
+.result p{margin:0 auto;max-width:30em;color:var(--muted);font-size:19px;font-weight:600}
+.result .actions{justify-content:center}
+@media (prefers-reduced-motion:no-preference){
+  .result .stars svg{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+  .result .stars svg:nth-child(2){animation-delay:.15s}
+  .result .stars svg:nth-child(3){animation-delay:.3s}
+  @keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+}
+@media (max-width:560px){
+  .hide-s{display:none!important}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .lbox{height:96px}
+  .lbox .art{width:70px;height:70px}
+  .lcard h3{font-size:18px}
+  .brand{font-size:18px}
+}
+
+/* sound toggle */
+.hdr-right{display:flex;align-items:center;gap:10px}
+.snd{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 0 #a5cde6;position:relative;top:0;transition:top .08s,box-shadow .08s}
+.snd:active{top:3px;box-shadow:0 1px 0 #a5cde6}
+.snd[aria-pressed="false"]{color:#8aa2b4}
+/* confetti */
+#fxlayer{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.cf{position:absolute;width:12px;height:12px;will-change:transform,opacity;animation:cf 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+.cf.st{width:18px;height:18px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+@keyframes cf{0%{transform:translate(-50%,-50%) scale(.3) rotate(0);opacity:1}
+ 45%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(calc(var(--rot)*.6));opacity:1}
+ 100%{transform:translate(calc(-50% + var(--dx)*1.15),calc(-50% + var(--dy) + 190px)) scale(.9) rotate(var(--rot));opacity:0}}
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+ .cloud.c1{animation:drift 26s ease-in-out infinite alternate}
+ .cloud.c2{animation:drift 32s ease-in-out infinite alternate-reverse}
+ @keyframes drift{from{translate:0 0}to{translate:60px 6px}}
+ .fl{animation:bob 3.2s ease-in-out infinite}
+ .f2{animation-delay:-1s}.f3{animation-delay:-2s}
+ .bubble .art{animation:bob 4s ease-in-out infinite}
+ @keyframes bob{50%{translate:0 -9px}}
+ .cta3d{animation:beat 2s ease-in-out infinite}
+ @keyframes beat{50%{scale:1.03}}
+ .intro .lcard{animation:cardin .55s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i,0)*45ms)}
+ @keyframes cardin{from{opacity:0;translate:0 26px;scale:.9}to{opacity:1;translate:0 0;scale:1}}
+ .lcard:hover .lbox .art{animation:wig .6s ease}
+ @keyframes wig{25%{rotate:-8deg;scale:1.08}60%{rotate:7deg;scale:1.08}}
+ .enter{animation:enter .45s cubic-bezier(.2,.9,.3,1) both}
+ @keyframes enter{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+ .seg.cur{animation:segp 1.4s ease-in-out infinite}
+ @keyframes segp{50%{scale:1 1.5}}
+ .fx-ok{animation:okpop .7s cubic-bezier(.2,1.5,.4,1)}
+ @keyframes okpop{0%{scale:1}30%{scale:1.07;rotate:-1.5deg}55%{scale:.98;rotate:1deg}100%{scale:1;rotate:0deg}}
+ .fx-bad{animation:shake .5s}
+ @keyframes shake{0%,100%{translate:0}15%{translate:-10px}30%{translate:9px}45%{translate:-7px}60%{translate:5px}75%{translate:-3px}}
+ .fb.fx-good span,.fb.fx-good svg{animation:fbpop .6s cubic-bezier(.2,1.6,.4,1)}
+ @keyframes fbpop{from{scale:.3;opacity:0}to{scale:1;opacity:1}}
+ .wchip.fx-wave{animation:wave .6s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--k,0)*90ms)}
+ @keyframes wave{0%{translate:0 0}40%{translate:0 -14px;scale:1.08}100%{translate:0 0}}
+ .result h1{animation:enter .6s .5s both}
+ .bump{animation:bump .6s cubic-bezier(.2,1.6,.4,1)}
+ @keyframes bump{40%{scale:1.25;rotate:-4deg}}
+}
+.embed .brand,.embed a.snd{display:none}
+html.embed{padding-top:0;padding-bottom:0}
+.embed body{background:transparent}
+.embed body::before{display:none}
+.embed .top{background:transparent;position:static}
+</style>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');</script>
+
+<main id="app" dir="rtl" lang="ar">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#home" aria-label="الصفحة الرئيسية">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/></svg></span>
+        <span>نَقْرَأُ وَنَفْهَمُ</span>
+      </a>
+      <div class="hdr-right"><a class="snd" href="/" aria-label="العودة إلى تعلّم الحروف" title="العودة"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="snd" id="snd" type="button"></button><div class="score-pill" id="hdr-stars" aria-label="مجموع النجوم"></div></div>
+    </div>
+  </header>
+  <div id="view"></div>
+  <div id="live" class="sr" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+/* ---------- Lesson data (transcribed from the PDF pages) ---------- */
+const LESSONS = [
+{id:'2',label:'النَّصُّ 2',title:'الْأَصْدِقَاءُ الثَّلَاثَةُ',tint:1,
+ text:'سَامِي وَسَلْمَى وَشَاذِي أَصْدِقَاءُ ثَلَاثَةٌ، يَلْعَبُونَ الْكُرَةَ كُلَّ مَسَاءٍ. سَامِي يُحِبُّ أَنْ يَلْعَبَ مُهَاجِمًا، وَشَاذِي حَارِسًا، وَسَلْمَى تُحِبُّ أَنْ تَكُونَ فِي الدِّفَاعِ.',
+ vocab:['هَذَا وَلَدٌ','هَذِهِ كُرَةٌ','مُهَاجِمٌ','حَارِسٌ','مُدَافِعَةٌ'],
+ qs:[
+ {t:'mcq',q:'كَمْ صَدِيقًا فِي النَّصِّ؟',o:['صَدِيقَانِ','ثَلَاثَةُ أَصْدِقَاءَ','أَرْبَعَةُ أَصْدِقَاءَ'],a:1},
+ {t:'mcq',q:'مَاذَا يَلْعَبُ الْأَصْدِقَاءُ كُلَّ مَسَاءٍ؟',o:['الْكُرَةَ','الْغُمَّيْضَةَ','الْحَبْلَ'],a:0},
+ {t:'mcq',q:'مَنْ يُحِبُّ أَنْ يَلْعَبَ مُهَاجِمًا؟',o:['سَلْمَى','سَامِي','شَاذِي'],a:1},
+ {t:'mcq',q:'مَنْ يَلْعَبُ حَارِسًا؟',o:['شَاذِي','سَامِي','سَلْمَى'],a:0},
+ {t:'fill',q:'سَلْمَى تُحِبُّ أَنْ تَكُونَ فِي ___ .',o:['الدِّفَاعِ','الْبَيْتِ','الْمَطْعَمِ'],a:0},
+ {t:'fill',q:'___ كُرَةٌ.',o:['هَذَا','هَذِهِ'],a:1},
+ {t:'order',q:'رَتِّبِ الْكَلِمَاتِ لِتَكُونَ جُمْلَةً.',w:['سَامِي','يَلْعَبُ','الْكُرَةَ']}
+ ]},
+{id:'3',label:'النَّصُّ 3',title:'إِلَى الْمَدْرَسَةِ',tint:5,
+ text:'سَامِي وَلَدٌ لَطِيفٌ، فِي الصَّبَاحِ يَقُومُ بَاكِرًا، يَغْسِلُ وَيَلْبَسُ ثِيَابَهُ، ثُمَّ يَتَنَاوَلُ فُطُورَهُ، وَيَذْهَبُ إِلَى الْمَدْرَسَةِ. وَفِي الْمَسَاءِ يَلْعَبُ الْكُرَةَ مَعَ شَاذِي وَسَلْمَى.',
+ vocab:['يَذْهَبُ إِلَى الْمَدْرَسَةِ','يَلْبَسُ ثِيَابَهُ','يَغْسِلُ','يَلْعَبُ','فُطُورٌ','أَصْدِقَاءُ'],
+ qs:[
+ {t:'mcq',q:'مَتَى يَقُومُ سَامِي بَاكِرًا؟',o:['فِي الصَّبَاحِ','فِي الْمَسَاءِ','فِي اللَّيْلِ'],a:0},
+ {t:'mcq',q:'مَاذَا يَلْبَسُ سَامِي؟',o:['ثِيَابَهُ','الْكُرَةَ','الْفُطُورَ'],a:0},
+ {t:'mcq',q:'مَاذَا يَتَنَاوَلُ سَامِي قَبْلَ الذَّهَابِ إِلَى الْمَدْرَسَةِ؟',o:['فُطُورَهُ','الْكُرَةَ','ثِيَابَهُ'],a:0},
+ {t:'mcq',q:'مَعَ مَنْ يَلْعَبُ سَامِي الْكُرَةَ فِي الْمَسَاءِ؟',o:['مَعَ شَاذِي وَسَلْمَى','مَعَ أَبِيهِ','مَعَ الْمُعَلِّمِ'],a:0},
+ {t:'fill',q:'يَذْهَبُ سَامِي إِلَى ___ .',o:['الْمَدْرَسَةِ','الْمَطْعَمِ','الْمَلْعَبِ'],a:0},
+ {t:'fill',q:'فِي ___ يَلْعَبُ سَامِي الْكُرَةَ.',o:['الْمَسَاءِ','الصَّبَاحِ'],a:0},
+ {t:'order',q:'رَتِّبِ الْكَلِمَاتِ لِتَكُونَ جُمْلَةً.',w:['يَذْهَبُ','سَامِي','إِلَى الْمَدْرَسَةِ']}
+ ]},
+{id:'5',label:'النَّصُّ 5',title:'فِي الْمَطْعَمِ',tint:3,
+ text:'دَخَلَ الْأَصْدِقَاءُ الثَّلَاثَةُ؛ سَامِي وَسَلْمَى وَشَاذِي إِلَى الْمَطْعَمِ، فَطَلَبَ سَامِي الْكُسْكُسَ بِالْخُضَرِ، وَاخْتَارَ شَاذِي طَبَقًا مِنَ السَّمَكِ، أَمَّا سَلْمَى فَقَالَتْ: أَنَا أُحِبُّ الْحَرِيرَةَ الْمَغْرِبِيَّةَ.',
+ vocab:['الْحَرِيرَةُ الْمَغْرِبِيَّةُ','الْكُسْكُسُ بِالزَّبِيبِ','الْكُسْكُسُ بِالْخُضَرِ'],
+ qs:[
+ {t:'mcq',q:'إِلَى أَيْنَ دَخَلَ الْأَصْدِقَاءُ؟',o:['إِلَى الْمَطْعَمِ','إِلَى الْمَدْرَسَةِ','إِلَى الْحَدِيقَةِ'],a:0},
+ {t:'mcq',q:'مَاذَا طَلَبَ سَامِي؟',o:['الْكُسْكُسَ بِالْخُضَرِ','طَبَقًا مِنَ السَّمَكِ','الْحَرِيرَةَ'],a:0},
+ {t:'mcq',q:'مَنِ اخْتَارَ طَبَقًا مِنَ السَّمَكِ؟',o:['شَاذِي','سَلْمَى','سَامِي'],a:0},
+ {t:'mcq',q:'مَاذَا تُحِبُّ سَلْمَى؟',o:['الْحَرِيرَةَ الْمَغْرِبِيَّةَ','الْكُسْكُسَ','السَّمَكَ'],a:0},
+ {t:'fill',q:'طَلَبَ سَامِي الْكُسْكُسَ ___ .',o:['بِالْخُضَرِ','بِالزَّبِيبِ'],a:0},
+ {t:'fill',q:'اخْتَارَ شَاذِي طَبَقًا مِنَ ___ .',o:['السَّمَكِ','الْحَرِيرَةِ'],a:0},
+ {t:'order',q:'رَتِّبِ الْكَلِمَاتِ لِتَكُونَ جُمْلَةً.',w:['أَنَا','أُحِبُّ','الْحَرِيرَةَ']}
+ ]},
+{id:'6',label:'النَّصُّ 6',title:'عُطْلَةُ سَامِي',tint:6,
+ text:'أَيْنَ قَضَيْتَ الْعُطْلَةَ يَا سَامِي؟ قَضَيْتُهَا فِي الْمَغْرِبِ مَعَ أَبِي وَأُمِّي وَأَخِي وَأُخْتِي. وَهُنَاكَ زُرْتُ جَدِّي وَجَدَّتِي وَعَمِّي وَبَعْضَ أَقَارِبِي. ثُمَّ عُدْتُ إِلَى فَرَنْسَا.',
+ vocab:['الْمَغْرِبُ','الْجَزَائِرُ','تُونُسُ','فَرَنْسَا'],
+ qs:[
+ {t:'mcq',q:'أَيْنَ قَضَى سَامِي عُطْلَتَهُ؟',o:['فِي الْمَغْرِبِ','فِي تُونُسَ','فِي الْجَزَائِرِ'],a:0},
+ {t:'mcq',q:'مَعَ مَنْ قَضَى سَامِي الْعُطْلَةَ؟',o:['مَعَ أَبِيهِ وَأُمِّهِ وَأَخِيهِ وَأُخْتِهِ','مَعَ أَصْدِقَائِهِ فَقَطْ','وَحْدَهُ'],a:0},
+ {t:'mcq',q:'مَنْ زَارَ سَامِي هُنَاكَ؟',o:['جَدَّهُ وَجَدَّتَهُ وَعَمَّهُ','خَالَهُ وَعَمَّتَهُ فَقَطْ','لَمْ يَزُرْ أَحَدًا'],a:0},
+ {t:'mcq',q:'إِلَى أَيْنَ عَادَ سَامِي بَعْدَ الْعُطْلَةِ؟',o:['إِلَى فَرَنْسَا','إِلَى الْجَزَائِرِ','إِلَى تُونُسَ'],a:0},
+ {t:'fill',q:'ذَهَبَ سَامِي ___ الْمَغْرِبِ مَعَ أَبِيهِ.',o:['إِلَى','ثُمَّ','وَ'],a:0},
+ {t:'fill',q:'قَضَى سَامِي عُطْلَتَهُ فِي الْمَغْرِبِ ___ عَادَ إِلَى فَرَنْسَا.',o:['ثُمَّ','فِي','مَعَ'],a:0},
+ {t:'order',q:'رَتِّبِ الْكَلِمَاتِ لِتَكُونَ جُمْلَةً.',w:['عَادَ','سَامِي','إِلَى فَرَنْسَا']}
+ ]},
+{id:'7',label:'النَّصُّ 7',title:'الْأَلْوَانُ',tint:2,
+ text:'اُنْظُرْ يَا سَامِي هَذَا قَوْسُ قُزَحٍ، إِنَّهُ جَمِيلٌ. يُعْجِبُنِي فِيهِ اللَّوْنُ الْأَصْفَرُ وَالْأَزْرَقُ. قَالَ شَاذِي: وَأَنَا يُعْجِبُنِي اللَّوْنُ الْأَخْضَرُ.',
+ vocab:[['أَصْفَرُ','#ffe600'],['أَسْوَدُ','#111111'],['أَبْيَضُ','#ffffff'],['أَزْرَقُ','#2f6fdb'],['أَحْمَرُ','#e60000'],['أَخْضَرُ','#00a651'],['بَنَفْسَجِيٌّ','#7030a0']],
+ qs:[
+ {t:'mcq',q:'مَاذَا يَنْظُرُ سَامِي؟',o:['قَوْسَ قُزَحٍ','قِطَارًا','طَائِرَةً'],a:0},
+ {t:'mcq',q:'مَا اللَّوْنُ الَّذِي يُعْجِبُ شَاذِي؟',o:['الْأَخْضَرُ','الْأَصْفَرُ','الْأَزْرَقُ'],a:0},
+ {t:'fill',q:'يُعْجِبُنِي فِي قَوْسِ قُزَحٍ اللَّوْنُ الْأَصْفَرُ وَاللَّوْنُ ___ .',o:['الْأَزْرَقُ','الْأَسْوَدُ','الْأَبْيَضُ'],a:0},
+ {t:'mcq',q:'مَا لَوْنُ هَذِهِ الدَّائِرَةِ؟',sw:'#e60000',o:['أَحْمَرُ','أَخْضَرُ','أَزْرَقُ'],a:0},
+ {t:'mcq',q:'مَا لَوْنُ هَذِهِ الدَّائِرَةِ؟',sw:'#00a651',o:['أَصْفَرُ','أَخْضَرُ','أَبْيَضُ'],a:1},
+ {t:'mcq',q:'مَا لَوْنُ هَذِهِ الدَّائِرَةِ؟',sw:'#2f6fdb',o:['أَزْرَقُ','أَحْمَرُ','أَسْوَدُ'],a:0},
+ {t:'mcq',q:'مَا لَوْنُ هَذِهِ الدَّائِرَةِ؟',sw:'#7030a0',o:['بَنَفْسَجِيٌّ','أَصْفَرُ','أَخْضَرُ'],a:0},
+ {t:'order',q:'رَتِّبِ الْكَلِمَاتِ لِتَكُونَ جُمْلَةً.',w:['هَذَا','قَوْسُ','قُزَحٍ']}
+ ]},
+{id:'8',label:'النَّصُّ 8',title:'غُرْفَةُ سَامِي',tint:4,
+ text:'غُرْفَةُ سَامِي غُرْفَةٌ جَمِيلَةٌ وَمُرَتَّبَةٌ، فِيهَا مَكْتَبٌ صَغِيرٌ وَخِزَانَةٌ كَبِيرَةٌ وَزَرْبِيَّةٌ وَسَرِيرٌ صَغِيرٌ. سَامِي يُنَظِّفُ غُرْفَتَهُ كُلَّ يَوْمٍ، وَلَا يَحْتَاجُ لِأَحَدٍ.',
+ vocab:['الْكُرَةُ فَوْقَ الْكُرْسِيِّ','الْكُرَةُ بِجَانِبِ الْكُرْسِيِّ','الْكُرَةُ تَحْتَ الْكُرْسِيِّ'],
+ qs:[
+ {t:'mcq',q:'عَنْ مَاذَا يَتَحَدَّثُ النَّصُّ؟',o:['غُرْفَةِ سَامِي','كَلْبِ سَامِي','مَدْرَسَةِ سَامِي'],a:0},
+ {t:'mcq',q:'كَيْفَ غُرْفَةُ سَامِي؟',o:['جَمِيلَةٌ وَمُرَتَّبَةٌ','قَبِيحَةٌ','بَعِيدَةٌ'],a:0},
+ {t:'mcq',q:'أَيُّ هَذِهِ الْأَشْيَاءِ فِي غُرْفَةِ سَامِي؟',o:['سَرِيرٌ صَغِيرٌ','تِلْفَازٌ','سَيَّارَةٌ'],a:0},
+ {t:'mcq',q:'مَتَى يُنَظِّفُ سَامِي غُرْفَتَهُ؟',o:['كُلَّ يَوْمٍ','كُلَّ سَبْتٍ','مَرَّةً وَاحِدَةً'],a:0},
+ {t:'mcq',q:'أَيْنَ الْكُرَةُ؟',sc:'above',o:['الْكُرَةُ فَوْقَ الْكُرْسِيِّ','الْكُرَةُ تَحْتَ الْكُرْسِيِّ','الْكُرَةُ بِجَانِبِ الْكُرْسِيِّ'],a:0},
+ {t:'mcq',q:'أَيْنَ الْكُرَةُ؟',sc:'under',o:['الْكُرَةُ فَوْقَ الْكُرْسِيِّ','الْكُرَةُ تَحْتَ الْكُرْسِيِّ','الْكُرَةُ بِجَانِبِ الْكُرْسِيِّ'],a:1},
+ {t:'mcq',q:'أَيْنَ الْكُرَةُ؟',sc:'side',o:['الْكُرَةُ فَوْقَ الْكُرْسِيِّ','الْكُرَةُ تَحْتَ الْكُرْسِيِّ','الْكُرَةُ بِجَانِبِ الْكُرْسِيِّ'],a:2},
+ {t:'order',q:'رَتِّبِ الْكَلِمَاتِ لِتَكُونَ جُمْلَةً.',w:['غُرْفَةُ','سَامِي','جَمِيلَةٌ']}
+ ]},
+{id:'9',label:'النَّصُّ 9',title:'بَرْنَامَجُ سَامِي',tint:1,
+ text:'كُلَّ سَبْتٍ يَذْهَبُ سَامِي هُوَ وَأَبُوهُ وَأُخْتُهُ لِزِيَارَةِ عَمَّتِهِ. وَيَوْمَ الْأَحَدِ يُنْجِزُ وَاجِبَاتِهِ. أَمَّا الْإِثْنَيْنُ وَالثُّلَاثَاءُ وَالْخَمِيسُ وَالْجُمُعَةُ فَيَذْهَبُ إِلَى الْمَدْرَسَةِ. وَيَبْقَى الْأَرْبِعَاءُ يَوْمُ رَاحَةٍ.',
+ vocab:['الْإِثْنَيْنُ','الثُّلَاثَاءُ','الْأَرْبِعَاءُ','الْخَمِيسُ','الْجُمُعَةُ','السَّبْتُ','الْأَحَدُ'],
+ qs:[
+ {t:'mcq',q:'مَاذَا يَفْعَلُ سَامِي كُلَّ سَبْتٍ؟',o:['يَزُورُ عَمَّتَهُ','يَذْهَبُ إِلَى الْمَدْرَسَةِ','يَرْتَاحُ'],a:0},
+ {t:'mcq',q:'مَنْ يَذْهَبُ مَعَ سَامِي لِزِيَارَةِ الْعَمَّةِ؟',o:['أَبُوهُ وَأُخْتُهُ','أَصْدِقَاؤُهُ','مُعَلِّمُهُ'],a:0},
+ {t:'mcq',q:'مَاذَا يَفْعَلُ سَامِي يَوْمَ الْأَحَدِ؟',o:['يُنْجِزُ وَاجِبَاتِهِ','يَزُورُ جَدَّهُ','يَلْعَبُ الْكُرَةَ'],a:0},
+ {t:'mcq',q:'مَا يَوْمُ الرَّاحَةِ؟',o:['الْأَرْبِعَاءُ','الْخَمِيسُ','الْجُمُعَةُ'],a:0},
+ {t:'fill',q:'يَذْهَبُ سَامِي إِلَى ___ يَوْمَ الْخَمِيسِ.',o:['الْمَدْرَسَةِ','عَمَّتِهِ','الْمَطْعَمِ'],a:0},
+ {t:'mcq',q:'مَا الْيَوْمُ الَّذِي يَأْتِي بَعْدَ الْإِثْنَيْنِ؟',o:['الثُّلَاثَاءُ','الْأَرْبِعَاءُ','الْجُمُعَةُ'],a:0},
+ {t:'order',q:'رَتِّبِ الْأَيَّامَ.',w:['الْإِثْنَيْنُ','الثُّلَاثَاءُ','الْأَرْبِعَاءُ','الْخَمِيسُ']}
+ ]},
+{id:'10',label:'النَّصُّ 10',title:'سَامِي وَالْقِطَّةُ',tint:5,
+ text:'فِي الْمَسَاءِ وَهُوَ عَائِدٌ مِنَ الْمَدْرَسَةِ، وَجَدَ سَامِي قِطَّةً جَائِعَةً تَحُومُ حَوْلَ الْمَنْزِلِ. حَمَلَ سَامِي الْقِطَّةَ إِلَى الْبَيْتِ فَأَطْعَمَهَا وَسَقَاهَا وَوَضَعَهَا قُرْبَ الْمِدْفَأَةِ حَتَّى اسْتَرْجَعَتْ عَافِيَتَهَا ثُمَّ أَطْلَقَهَا.',
+ vocab:['جُمْلَةٌ اسْمِيَّةٌ: الْقِطَّةُ جَائِعَةٌ','جُمْلَةٌ فِعْلِيَّةٌ: حَمَلَ سَامِي الْقِطَّةَ'],
+ qs:[
+ {t:'mcq',q:'مَاذَا وَجَدَ سَامِي؟',o:['قِطَّةً جَائِعَةً','كَلْبًا صَغِيرًا','كُرَةً'],a:0},
+ {t:'mcq',q:'أَيْنَ وَجَدَ سَامِي الْقِطَّةَ؟',o:['حَوْلَ الْمَنْزِلِ','فِي الْمَدْرَسَةِ','فِي الْمَطْعَمِ'],a:0},
+ {t:'mcq',q:'مَاذَا فَعَلَ سَامِي لِلْقِطَّةِ؟',o:['أَطْعَمَهَا وَسَقَاهَا','تَرَكَهَا وَذَهَبَ','أَخَذَهَا إِلَى الْمَدْرَسَةِ'],a:0},
+ {t:'mcq',q:'أَيْنَ وَضَعَ سَامِي الْقِطَّةَ؟',o:['قُرْبَ الْمِدْفَأَةِ','فَوْقَ الْخِزَانَةِ','فِي الْحَدِيقَةِ'],a:0},
+ {t:'mcq',q:'مَا نَوْعُ الْجُمْلَةِ: «الْقِطَّةُ جَائِعَةٌ»؟',o:['جُمْلَةٌ اسْمِيَّةٌ','جُمْلَةٌ فِعْلِيَّةٌ'],a:0},
+ {t:'mcq',q:'مَا نَوْعُ الْجُمْلَةِ: «حَمَلَ سَامِي الْقِطَّةَ»؟',o:['جُمْلَةٌ اسْمِيَّةٌ','جُمْلَةٌ فِعْلِيَّةٌ'],a:1},
+ {t:'order',q:'رَتِّبِ الْكَلِمَاتِ لِتَكُونَ جُمْلَةً.',w:['حَمَلَ','سَامِي','الْقِطَّةَ']}
+ ]},
+{id:'12',label:'النَّصُّ 12',title:'مَنْزِلُ سَامِي',tint:3,
+ text:'يَعِيشُ سَامِي فِي مَنْزِلٍ كَبِيرٍ وَجَمِيلٍ، فِيهِ حَمَّامٌ وَمَطْبَخٌ وَصَالُونٌ وَثَلَاثُ غُرَفٍ. وَفِي الْخَارِجِ مِرْآبٌ صَغِيرٌ وَحَدِيقَةٌ جَمِيلَةٌ فِيهَا وُرُودٌ كَثِيرَةٌ وَأَزْهَارٌ.',
+ vocab:['كَلْبٌ كَبِيرٌ','كَلْبٌ صَغِيرٌ','مَنْزِلٌ قَرِيبٌ','مَنْزِلٌ بَعِيدٌ'],
+ qs:[
+ {t:'mcq',q:'كَيْفَ مَنْزِلُ سَامِي؟',o:['كَبِيرٌ وَجَمِيلٌ','صَغِيرٌ وَقَدِيمٌ','بَعِيدٌ'],a:0},
+ {t:'mcq',q:'كَمْ غُرْفَةً فِي الْمَنْزِلِ؟',o:['غُرْفَتَانِ','ثَلَاثُ غُرَفٍ','أَرْبَعُ غُرَفٍ'],a:1},
+ {t:'mcq',q:'مَاذَا يُوجَدُ فِي خَارِجِ الْمَنْزِلِ؟',o:['مِرْآبٌ وَحَدِيقَةٌ','مَطْبَخٌ وَحَمَّامٌ','سَرِيرٌ وَخِزَانَةٌ'],a:0},
+ {t:'mcq',q:'مَاذَا فِي الْحَدِيقَةِ؟',o:['وُرُودٌ وَأَزْهَارٌ','سَيَّارَاتٌ','كُتُبٌ'],a:0},
+ {t:'mcq',q:'ضِدُّ «كَبِيرٌ» هُوَ:',o:['صَغِيرٌ','جَمِيلٌ','قَرِيبٌ'],a:0},
+ {t:'mcq',q:'ضِدُّ «قَرِيبٌ» هُوَ:',o:['بَعِيدٌ','كَبِيرٌ','صَغِيرٌ'],a:0},
+ {t:'order',q:'رَتِّبِ الْكَلِمَاتِ لِتَكُونَ جُمْلَةً.',w:['يَعِيشُ','سَامِي','فِي مَنْزِلٍ','كَبِيرٍ']}
+ ]},
+{id:'13',label:'النَّصُّ 13',title:'عِيدُ مِيلَادِ سَامِي',tint:2,
+ text:'اَلْيَوْمَ عِيدُ مِيلَادِ سَامِي، زَيَّنَتِ الْأُمُّ الصَّالُونَ بِالْوُرُودِ وَالْبَالُونَاتِ. فِي الْمَسَاءِ، جَاءَ الْأَصْدِقَاءُ وَمَعَهُمُ الْهَدَايَا، أَكَلُوا وَشَرِبُوا وَأَنْشَدُوا لِسَامِي (سَنَةٌ حِلْوَةٌ يَا جَمِيلْ). شَكَرَهُمْ سَامِي عَلَى التَّهْنِئَةِ ثُمَّ انْصَرَفُوا.',
+ vocab:['مُذَكَّرٌ: مُعَلِّمٌ، جَمِيلٌ، كَبِيرٌ، صَغِيرٌ، تِلْمِيذٌ، طِفْلٌ','مُؤَنَّثٌ: مُعَلِّمَةٌ، جَمِيلَةٌ، كَبِيرَةٌ، صَغِيرَةٌ، تِلْمِيذَةٌ، طِفْلَةٌ'],
+ qs:[
+ {t:'mcq',q:'عِيدُ مِيلَادِ مَنْ هَذَا؟',o:['سَامِي','سَلْمَى','شَاذِي'],a:0},
+ {t:'mcq',q:'مَنْ زَيَّنَ الصَّالُونَ؟',o:['الْأُمُّ','الْأَبُ','الْأَصْدِقَاءُ'],a:0},
+ {t:'mcq',q:'بِمَاذَا زَيَّنَتِ الْأُمُّ الصَّالُونَ؟',o:['بِالْوُرُودِ وَالْبَالُونَاتِ','بِالْكُتُبِ','بِالصُّوَرِ'],a:0},
+ {t:'mcq',q:'مَتَى جَاءَ الْأَصْدِقَاءُ؟',o:['فِي الْمَسَاءِ','فِي الصَّبَاحِ','فِي الظُّهْرِ'],a:0},
+ {t:'mcq',q:'مَاذَا أَنْشَدَ الْأَصْدِقَاءُ لِسَامِي؟',o:['سَنَةٌ حِلْوَةٌ يَا جَمِيلْ','نَشِيدَ الْمَدْرَسَةِ','لَمْ يُنْشِدُوا شَيْئًا'],a:0},
+ {t:'mcq',q:'كَلِمَةُ «مُعَلِّمَةٌ» هِيَ:',o:['مُذَكَّرٌ','مُؤَنَّثٌ'],a:1},
+ {t:'mcq',q:'كَلِمَةُ «كَبِيرٌ» هِيَ:',o:['مُذَكَّرٌ','مُؤَنَّثٌ'],a:0},
+ {t:'order',q:'رَتِّبِ الْكَلِمَاتِ لِتُهَنِّئَ سَامِي.',w:['عِيدُ','مِيلَادٍ','سَعِيدٍ']}
+ ]},
+{id:'15',label:'النَّصُّ 15',title:'وَسَائِلُ النَّقْلِ',tint:6,
+ text:'سَأَلَ الْمُعَلِّمُ التَّلَامِيذَ: أَيُّ وَسَائِلِ النَّقْلِ تُفَضِّلُونَ؟ أَجَابَتْ سَلْمَى: أَنَا أُحِبُّ السَّيَّارَةَ، إِنَّهَا مُرِيحَةٌ. وَقَالَ سَامِي: أَنَا أُفَضِّلُ الْقِطَارَ لِأَنَّهُ سَرِيعٌ. أَمَّا شَاذِي فَأَجَابَ: أَنَا أُفَضِّلُ الطَّائِرَةَ، يُعْجِبُنِي أَنْ أَرَى الْمَنَاظِرَ مِنَ السَّمَاءِ.',
+ vocab:['تُحِبُّ = فِعْلٌ','سَلْمَى = فَاعِلٌ','الْقِطَارَ = مَفْعُولٌ بِهِ','طَائِرَةٌ','سَيَّارَةٌ','قِطَارٌ','بَاخِرَةٌ','حَافِلَةٌ','دَرَّاجَةٌ'],
+ qs:[
+ {t:'mcq',q:'مَنْ يُحِبُّ السَّيَّارَةَ؟',o:['سَلْمَى','سَامِي','شَاذِي'],a:0},
+ {t:'mcq',q:'لِمَاذَا يُفَضِّلُ سَامِي الْقِطَارَ؟',o:['لِأَنَّهُ سَرِيعٌ','لِأَنَّهُ مُرِيحٌ','لِأَنَّهُ كَبِيرٌ'],a:0},
+ {t:'mcq',q:'مَاذَا يُفَضِّلُ شَاذِي؟',o:['الطَّائِرَةَ','الْقِطَارَ','السَّيَّارَةَ'],a:0},
+ {t:'mcq',q:'لِمَاذَا تُحِبُّ سَلْمَى السَّيَّارَةَ؟',o:['لِأَنَّهَا مُرِيحَةٌ','لِأَنَّهَا سَرِيعَةٌ','لِأَنَّهَا كَبِيرَةٌ'],a:0},
+ {t:'mcq',q:'أَيُّ وَسِيلَةٍ تَطِيرُ فِي السَّمَاءِ؟',o:['طَائِرَةٌ','بَاخِرَةٌ','حَافِلَةٌ'],a:0},
+ {t:'mcq',q:'أَيُّ وَسِيلَةٍ تَسِيرُ فِي الْبَحْرِ؟',o:['بَاخِرَةٌ','قِطَارٌ','دَرَّاجَةٌ'],a:0},
+ {t:'mcq',q:'فِي الْجُمْلَةِ «يُحِبُّ شَاذِي الْقِطَارَ» مَنِ الْفَاعِلُ؟',o:['يُحِبُّ','شَاذِي','الْقِطَارَ'],a:1},
+ {t:'mcq',q:'فِي الْجُمْلَةِ «يُحِبُّ شَاذِي الْقِطَارَ» مَا الْمَفْعُولُ بِهِ؟',o:['يُحِبُّ','شَاذِي','الْقِطَارَ'],a:2},
+ {t:'order',q:'رَتِّبِ الْكَلِمَاتِ لِتَكُونَ جُمْلَةً.',w:['أَنَا','أُحِبُّ','السَّيَّارَةَ']}
+ ]},
+{id:'review',label:'مُرَاجَعَةٌ',title:'تَمَارِينُ دَاعِمَةٌ',tint:4,kind:'review',
+ text:'أَتَذَكَّرُ: الْجُمْلَةُ الِاسْمِيَّةُ تَبْدَأُ بِاسْمٍ مِثْلَ: الْقِطَّةُ جَائِعَةٌ. وَالْجُمْلَةُ الْفِعْلِيَّةُ تَبْدَأُ بِفِعْلٍ مِثْلَ: حَمَلَ سَامِي الْقِطَّةَ. وَالْكَلِمَةُ الْمُؤَنَّثَةُ تَنْتَهِي غَالِبًا بِتَاءٍ مَرْبُوطَةٍ مِثْلَ: جَمِيلَةٌ.',
+ vocab:[],
+ qs:[
+ {t:'fill',q:'غُرْفَةُ سَامِي غُرْفَةٌ ___ .',o:['جَمِيلَةٌ','جَمِيلٌ'],a:0},
+ {t:'fill',q:'يُرَاجِعُ سَامِي عَلَى مَكْتَبٍ ___ .',o:['صَغِيرٍ','صَغِيرَةٍ'],a:0},
+ {t:'fill',q:'فِي غُرْفَةِ سَامِي خِزَانَةٌ ___ .',o:['كَبِيرَةٌ','كَبِيرٌ'],a:0},
+ {t:'fill',q:'يَعِيشُ سَامِي فِي مَنْزِلٍ ___ .',o:['وَاسِعٍ','وَاسِعَةٍ'],a:0},
+ {t:'mcq',q:'مَا نَوْعُ الْجُمْلَةِ: «أَطْعَمَ أَبِي الْقِطَّةَ»؟',o:['جُمْلَةٌ اسْمِيَّةٌ','جُمْلَةٌ فِعْلِيَّةٌ'],a:1},
+ {t:'mcq',q:'مَا نَوْعُ الْجُمْلَةِ: «سَامِي وَلَدٌ لَطِيفٌ»؟',o:['جُمْلَةٌ اسْمِيَّةٌ','جُمْلَةٌ فِعْلِيَّةٌ'],a:0},
+ {t:'mcq',q:'مَا نَوْعُ الْجُمْلَةِ: «يَلْعَبُ شَاذِي فِي الْمَلْعَبِ»؟',o:['جُمْلَةٌ اسْمِيَّةٌ','جُمْلَةٌ فِعْلِيَّةٌ'],a:1},
+ {t:'mcq',q:'الْإِثْنَيْنُ - ___ - الْأَرْبِعَاءُ',o:['الثُّلَاثَاءُ','الْخَمِيسُ','الْجُمُعَةُ'],a:0},
+ {t:'order',q:'رَتِّبِ الْكَلِمَاتِ لِتَكُونَ جُمْلَةً.',w:['جَاءَ','الْأَصْدِقَاءُ','بِالْهَدَايَا']}
+ ]}
+];
+</script>
+
+<script>
+/* ---------- Illustration library (inline SVG, 100x100) ---------- */
+var OUT=' stroke="#2b2d42" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+var ART={
+ ball:'<circle cx="50" cy="50" r="38" fill="#fff" ~/><polygon points="50,36 63.3,45.7 58.2,61.3 41.8,61.3 36.7,45.7" fill="#2b2d42"/><path d="M50 36V22M63.3 45.7L78.5 40.7M58.2 61.3L67.6 74.3M41.8 61.3L32.4 74.3M36.7 45.7L21.5 40.7" fill="none" ~/>',
+ apple:'<path d="M50 30C40 22 18 28 20 54C22 76 38 90 50 84C62 90 78 76 80 54C82 28 60 22 50 30Z" fill="#e63946" ~/><path d="M50 30C50 22 52 16 58 12" fill="none" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/><path d="M56 22C62 10 76 12 78 14C76 26 64 28 56 22Z" fill="#52b788" ~/><path d="M30 48C30 42 34 38 38 38" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>',
+ banana:'<path d="M22 24C18 56 36 84 80 74C86 72 86 66 80 66C52 66 38 48 36 22C36 16 24 16 22 24Z" fill="#ffd23f" ~/><path d="M22 24C20 18 26 14 30 16" stroke="#6b4423" stroke-width="5" fill="none" stroke-linecap="round"/>',
+ orange:'<circle cx="50" cy="56" r="32" fill="#ff9f1c" ~/><path d="M50 24C50 18 52 14 56 12" stroke="#6b4423" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M52 24C58 10 74 12 76 14C74 26 62 30 52 24Z" fill="#52b788" ~/><path d="M32 54C32 46 38 40 44 39" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>',
+ strawberry:'<path d="M50 90C20 68 16 40 30 34C40 30 46 36 50 38C54 36 60 30 70 34C84 40 80 68 50 90Z" fill="#e63946" ~/><path d="M50 38L36 30L42 22L50 28L58 22L64 30Z" fill="#52b788" ~/><g fill="#ffe66d"><circle cx="38" cy="52" r="2.5"/><circle cx="50" cy="50" r="2.5"/><circle cx="62" cy="52" r="2.5"/><circle cx="44" cy="64" r="2.5"/><circle cx="56" cy="64" r="2.5"/><circle cx="50" cy="76" r="2.5"/></g>',
+ grapes:'<path d="M50 30V16" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/><path d="M50 20C58 8 70 10 72 12C70 22 58 26 50 20Z" fill="#52b788" ~/><g fill="#7b2cbf" ~><circle cx="34" cy="42" r="11"/><circle cx="50" cy="42" r="11"/><circle cx="66" cy="42" r="11"/><circle cx="42" cy="58" r="11"/><circle cx="58" cy="58" r="11"/><circle cx="50" cy="74" r="11"/></g><path d="M30 38C30 35 32 33 34 33" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>',
+ book:'<path d="M8 32V80C28 74 40 78 50 86C60 78 72 74 92 80V32" fill="none" stroke="#3a86ff" stroke-width="6" stroke-linejoin="round"/><path d="M12 28C30 22 42 26 50 34C58 26 70 22 88 28V76C70 70 58 74 50 82C42 74 30 70 12 76Z" fill="#fff" ~/><path d="M50 34V82" fill="none" ~/><path d="M22 40C30 38 36 40 42 44M22 52C30 50 36 52 42 56M58 44C64 40 70 38 78 40M58 56C64 52 70 50 78 52" stroke="#9aa5b1" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ pencil:'<g transform="rotate(45 50 50)"><rect x="40" y="10" width="20" height="14" rx="4" fill="#ff7096" ~/><rect x="40" y="24" width="20" height="50" fill="#ffbe0b" ~/><polygon points="40,74 60,74 50,92" fill="#f1d6a8" ~/><polygon points="46,84 54,84 50,92" fill="#2b2d42"/></g>',
+ bag:'<path d="M36 30C36 12 64 12 64 30" fill="none" stroke="#2b2d42" stroke-width="5" stroke-linecap="round"/><rect x="22" y="28" width="56" height="62" rx="14" fill="#ef476f" ~/><rect x="32" y="56" width="36" height="26" rx="7" fill="#d62958" ~/><path d="M22 46H78" fill="none" ~/><circle cx="50" cy="40" r="4" fill="#ffd166"/>',
+ ruler:'<g transform="rotate(-30 50 50)"><rect x="8" y="36" width="84" height="28" rx="4" fill="#ffd166" ~/><path d="M20 36V48M32 36V44M44 36V48M56 36V44M68 36V48M80 36V44" stroke="#2b2d42" stroke-width="3" fill="none"/></g>',
+ flower:'<path d="M50 50V92" stroke="#52b788" stroke-width="5" stroke-linecap="round"/><path d="M50 82C60 74 72 76 76 80C70 90 58 90 50 82Z" fill="#52b788" ~/><g fill="#ff5d8f" ~><circle cx="66" cy="36" r="11"/><circle cx="58" cy="50" r="11"/><circle cx="42" cy="50" r="11"/><circle cx="34" cy="36" r="11"/><circle cx="42" cy="22" r="11"/><circle cx="58" cy="22" r="11"/></g><circle cx="50" cy="36" r="10" fill="#ffd23f" ~/>',
+ tree:'<rect x="43" y="56" width="14" height="36" rx="3" fill="#8d5524" ~/><g fill="#52b788" ~><circle cx="50" cy="36" r="22"/><circle cx="32" cy="54" r="16"/><circle cx="68" cy="54" r="16"/></g><g fill="#52b788"><circle cx="50" cy="36" r="20.5"/><circle cx="32" cy="54" r="14.5"/><circle cx="68" cy="54" r="14.5"/></g><circle cx="44" cy="30" r="3" fill="#e63946"/><circle cx="60" cy="44" r="3" fill="#e63946"/>',
+ sun:'<path d="M78 50H90M69.8 69.8L78.3 78.3M50 78V90M30.2 69.8L21.7 78.3M22 50H10M30.2 30.2L21.7 21.7M50 22V10M69.8 30.2L78.3 21.7" stroke="#ffb703" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="20" fill="#ffd23f" ~/><circle cx="43" cy="47" r="2.5" fill="#2b2d42"/><circle cx="57" cy="47" r="2.5" fill="#2b2d42"/><path d="M42 55Q50 62 58 55" stroke="#2b2d42" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ butterfly:'<ellipse cx="32" cy="38" rx="20" ry="18" fill="#ff6b9d" ~/><ellipse cx="68" cy="38" rx="20" ry="18" fill="#ff6b9d" ~/><ellipse cx="36" cy="64" rx="14" ry="13" fill="#9d4edd" ~/><ellipse cx="64" cy="64" rx="14" ry="13" fill="#9d4edd" ~/><circle cx="30" cy="38" r="5" fill="#fff"/><circle cx="70" cy="38" r="5" fill="#fff"/><rect x="46" y="28" width="8" height="48" rx="4" fill="#2b2d42"/><path d="M48 28C44 18 38 14 36 14M52 28C56 18 62 14 64 14" stroke="#2b2d42" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ cat:'<path d="M16 22L34 34H66L84 22V62C84 82 68 90 50 90C32 90 16 82 16 62Z" fill="#f4a261" ~/><path d="M22 32L32 38L24 46Z" fill="#ffb4a2"/><path d="M78 32L68 38L76 46Z" fill="#ffb4a2"/><path d="M50 38V46M42 38V44M58 38V44" stroke="#e76f51" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="56" r="5" fill="#2b2d42"/><circle cx="64" cy="56" r="5" fill="#2b2d42"/><circle cx="37.5" cy="54.5" r="1.6" fill="#fff"/><circle cx="65.5" cy="54.5" r="1.6" fill="#fff"/><path d="M45 66H55L50 72Z" fill="#e5383b"/><path d="M50 72V76M50 76Q44 82 40 78M50 76Q56 82 60 78" stroke="#2b2d42" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M14 66H30M14 74L30 70M86 66H70M86 74L70 70" stroke="#2b2d42" stroke-width="2.5" stroke-linecap="round"/>',
+ fish:'<path d="M74 50L92 32V68Z" fill="#4895ef" ~/><path d="M14 50C30 22 62 22 76 50C62 78 30 78 14 50Z" fill="#4cc9f0" ~/><path d="M44 30C50 20 60 22 62 32" fill="#4895ef" ~/><path d="M50 42Q56 50 50 58M60 40Q66 50 60 60" fill="none" stroke="#3a86ff" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="46" r="6" fill="#fff" ~/><circle cx="29" cy="46" r="2.5" fill="#2b2d42"/><path d="M18 56Q22 59 26 57" stroke="#2b2d42" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ bird:'<path d="M72 50L92 40L88 58Z" fill="#3a0ca3" ~/><ellipse cx="46" cy="54" rx="30" ry="26" fill="#4361ee" ~/><ellipse cx="42" cy="64" rx="18" ry="13" fill="#a2d2ff"/><path d="M42 50C58 42 72 52 64 66C56 70 44 64 42 50Z" fill="#3a0ca3" ~/><path d="M18 48L6 52L18 56Z" fill="#ffb703" ~/><circle cx="30" cy="44" r="4" fill="#2b2d42"/><circle cx="31" cy="43" r="1.3" fill="#fff"/><path d="M40 80V92M52 80V92" stroke="#ffb703" stroke-width="4" stroke-linecap="round"/>',
+ rabbit:'<ellipse cx="38" cy="26" rx="9" ry="22" fill="#fff" ~/><ellipse cx="62" cy="26" rx="9" ry="22" fill="#fff" ~/><ellipse cx="38" cy="28" rx="4" ry="14" fill="#ffb4c8"/><ellipse cx="62" cy="28" rx="4" ry="14" fill="#ffb4c8"/><circle cx="50" cy="64" r="26" fill="#fff" ~/><circle cx="40" cy="60" r="4" fill="#2b2d42"/><circle cx="60" cy="60" r="4" fill="#2b2d42"/><ellipse cx="50" cy="70" rx="4" ry="3" fill="#ff6b9d"/><path d="M50 73V77M50 77Q45 81 42 78M50 77Q55 81 58 78" stroke="#2b2d42" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="34" cy="70" r="4" fill="#ffb4c8" opacity=".7"/><circle cx="66" cy="70" r="4" fill="#ffb4c8" opacity=".7"/>',
+ house:'<rect x="20" y="46" width="60" height="44" fill="#ffe8d4" ~/><polygon points="12,48 50,14 88,48" fill="#e76f51" ~/><rect x="42" y="64" width="16" height="26" rx="2" fill="#8d5524" ~/><rect x="26" y="56" width="12" height="12" fill="#a2d2ff" ~/><rect x="62" y="56" width="12" height="12" fill="#a2d2ff" ~/>',
+ car:'<path d="M8 72V58C8 54 11 52 14 52L24 36H60L74 52H88C92 52 94 55 94 58V72Z" fill="#ef476f" ~/><path d="M28 40H44V52H20Z" fill="#cdeaff" ~/><path d="M48 40H58L68 52H48Z" fill="#cdeaff" ~/><circle cx="28" cy="74" r="10" fill="#2b2d42"/><circle cx="28" cy="74" r="4" fill="#ccc"/><circle cx="74" cy="74" r="10" fill="#2b2d42"/><circle cx="74" cy="74" r="4" fill="#ccc"/>',
+ bus:'<rect x="8" y="26" width="84" height="50" rx="10" fill="#ffd23f" ~/><g fill="#cdeaff" ~><rect x="16" y="34" width="14" height="16" rx="2"/><rect x="34" y="34" width="14" height="16" rx="2"/><rect x="52" y="34" width="14" height="16" rx="2"/><rect x="70" y="34" width="14" height="16" rx="2"/></g><path d="M8 60H92" fill="none" ~/><circle cx="28" cy="78" r="9" fill="#2b2d42"/><circle cx="72" cy="78" r="9" fill="#2b2d42"/><circle cx="28" cy="78" r="3.5" fill="#ccc"/><circle cx="72" cy="78" r="3.5" fill="#ccc"/>',
+ train:'<rect x="72" y="24" width="12" height="18" fill="#2b2d42"/><rect x="12" y="30" width="56" height="46" rx="8" fill="#3a86ff" ~/><rect x="62" y="40" width="28" height="36" rx="6" fill="#2b6cd9" ~/><g fill="#cdeaff" ~><rect x="20" y="38" width="16" height="16" rx="3"/><rect x="42" y="38" width="16" height="16" rx="3"/></g><circle cx="26" cy="78" r="8" fill="#2b2d42"/><circle cx="48" cy="78" r="8" fill="#2b2d42"/><circle cx="74" cy="78" r="8" fill="#2b2d42"/><path d="M6 88H96" stroke="#9aa5b1" stroke-width="4" stroke-linecap="round"/>',
+ plane:'<path d="M44 44L34 18H48L66 44Z" fill="#4895ef" ~/><path d="M44 60L34 86H48L66 60Z" fill="#4895ef" ~/><path d="M16 46L10 30H22L28 44Z" fill="#4895ef" ~/><path d="M8 52C8 44 20 42 40 42H74C86 42 94 46 94 52C94 58 86 62 74 62H30C16 62 8 58 8 52Z" fill="#fff" ~/><g fill="#a2d2ff"><circle cx="56" cy="51" r="3.5"/><circle cx="66" cy="51" r="3.5"/><circle cx="76" cy="51" r="3.5"/></g>',
+ boat:'<path d="M50 14V62" fill="none" ~/><path d="M52 18L82 56H52Z" fill="#fff" ~/><path d="M48 26L26 56H48Z" fill="#ffd23f" ~/><path d="M10 62H90L78 84H22Z" fill="#e63946" ~/><path d="M2 92Q10 86 18 92T34 92T50 92T66 92T82 92T98 92" fill="none" stroke="#4cc9f0" stroke-width="4" stroke-linecap="round"/>',
+ bike:'<circle cx="24" cy="66" r="18" fill="none" stroke="#2b2d42" stroke-width="5"/><circle cx="76" cy="66" r="18" fill="none" stroke="#2b2d42" stroke-width="5"/><path d="M24 66L42 40H64L76 66M42 40L50 66H24M50 66L64 40" fill="none" stroke="#ef476f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 36H48" stroke="#2b2d42" stroke-width="6" stroke-linecap="round"/><path d="M64 40L60 28H70" fill="none" stroke="#2b2d42" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+ cake:'<rect x="16" y="56" width="68" height="30" rx="6" fill="#ffb4c8" ~/><rect x="24" y="38" width="52" height="22" rx="6" fill="#fff" ~/><path d="M16 62Q24 72 32 62T48 62T64 62T80 62" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="36" y="24" width="7" height="14" fill="#4cc9f0" ~/><rect x="57" y="24" width="7" height="14" fill="#ffd23f" ~/><path d="M39.5 22C35 16 39.5 10 39.5 10C41 15 44 17 39.5 22Z" fill="#ff9f1c"/><path d="M60.5 22C56 16 60.5 10 60.5 10C62 15 65 17 60.5 22Z" fill="#ff9f1c"/>',
+ balloon:'<ellipse cx="50" cy="40" rx="26" ry="32" fill="#ef476f" ~/><path d="M46 73L50 79L54 73Z" fill="#c9184a" ~/><path d="M50 79Q42 86 52 92T50 98" fill="none" stroke="#2b2d42" stroke-width="3" stroke-linecap="round"/><path d="M36 26C34 34 36 40 40 44" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>',
+ bowl:'<path d="M16 56C20 30 80 30 84 56Z" fill="#ffd166" ~/><circle cx="38" cy="46" r="5" fill="#e76f51"/><circle cx="56" cy="42" r="5" fill="#52b788"/><circle cx="66" cy="50" r="4" fill="#e76f51"/><circle cx="46" cy="52" r="3.5" fill="#52b788"/><path d="M10 56H90C90 78 72 90 50 90C28 90 10 78 10 56Z" fill="#fff" ~/><path d="M24 68H76" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/><path d="M36 26Q32 20 36 14M50 24Q46 18 50 12M64 26Q60 20 64 14" stroke="#c7d3e0" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ rainbow:'<g fill="none" stroke-width="8"><path d="M8 80A42 42 0 0 1 92 80" stroke="#e63946"/><path d="M16 80A34 34 0 0 1 84 80" stroke="#ff9f1c"/><path d="M24 80A26 26 0 0 1 76 80" stroke="#ffd23f"/><path d="M32 80A18 18 0 0 1 68 80" stroke="#52b788"/><path d="M40 80A10 10 0 0 1 60 80" stroke="#4895ef"/></g><g fill="#fff" stroke="#c7d3e0" stroke-width="2"><circle cx="12" cy="84" r="9"/><circle cx="23" cy="87" r="7"/><circle cx="88" cy="84" r="9"/><circle cx="77" cy="87" r="7"/></g>',
+ school:'<rect x="14" y="42" width="72" height="48" fill="#ffd166" ~/><polygon points="8,44 50,16 92,44" fill="#ef476f" ~/><path d="M50 16V4H62V10H50" fill="#52b788" ~/><rect x="42" y="62" width="16" height="28" rx="2" fill="#8d5524" ~/><rect x="22" y="54" width="14" height="14" fill="#cdeaff" ~/><rect x="64" y="54" width="14" height="14" fill="#cdeaff" ~/><circle cx="50" cy="38" r="6" fill="#fff" ~/>',
+ bed:'<rect x="10" y="34" width="12" height="54" rx="4" fill="#8d5524" ~/><rect x="78" y="46" width="12" height="42" rx="4" fill="#8d5524" ~/><rect x="10" y="52" width="80" height="22" rx="5" fill="#4895ef" ~/><rect x="22" y="42" width="28" height="14" rx="6" fill="#fff" ~/>',
+ chair:'<rect x="28" y="10" width="40" height="36" rx="5" fill="#ffd166" ~/><rect x="24" y="46" width="52" height="12" rx="4" fill="#e76f51" ~/><rect x="28" y="58" width="8" height="30" rx="2" fill="#8d5524" ~/><rect x="64" y="58" width="8" height="30" rx="2" fill="#8d5524" ~/>'
+};
+function art(name,size){
+  if(!ART[name])return '';
+  return '<svg class="art" viewBox="0 0 100 100" width="'+size+'" height="'+size+'" aria-hidden="true" focusable="false">'+ART[name].replace(/~/g,OUT)+'</svg>';
+}
+function norm(s){return String(s).replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ئ/g,'ي').replace(/ؤ/g,'و');}
+var KEYS=[['قوس','rainbow'],['ميلاد','cake'],['بالون','balloon'],['كسكس','bowl'],['حريره','bowl'],['مطعم','bowl'],['فراشه','butterfly'],['عصفور','bird'],['ارنب','rabbit'],['سمك','fish'],['قطه','cat'],['كره','ball'],['مدرسه','school'],['قطار','train'],['طايره','plane'],['سياره','car'],['باخره','boat'],['حافله','bus'],['دراجه','bike'],['منزل','house'],['البيت','house'],['غرفه','bed'],['سرير','bed'],['كرسي','chair'],['كتاب','book'],['قلم','pencil'],['حقيبه','bag'],['مسطره','ruler'],['تفاح','apple'],['موز','banana'],['برتقال','orange'],['فراوله','strawberry'],['عنب','grapes'],['شجره','tree'],['شمس','sun'],['زهر','flower'],['ورود','flower'],['حديقه','flower']];
+function iconFor(t){var n=norm(t);for(var i=0;i<KEYS.length;i++){if(n.indexOf(KEYS[i][0])>-1)return KEYS[i][1];}return '';}
+function optIcons(q){
+  if(!q.o||q.o.length<2)return null;
+  var ic=q.o.map(iconFor);
+  for(var i=0;i<ic.length;i++){if(!ic[i])return null;}
+  var seen={};for(var j=0;j<ic.length;j++){if(seen[ic[j]])return null;seen[ic[j]]=1;}
+  return ic;
+}
+function artList(l,n){return (l.art||[]).slice(0,n).map(function(k){return '<span class="tile">'+art(k,60)+'</span>';}).join('');}
+function banner(l){return '<div class="banner t'+l.tint+'">'+artList(l,8)+'</div>';}
+
+/* lesson illustrations */
+var ARTMAP={'2':['ball','tree','sun'],'3':['school','bag','ball'],'5':['bowl','fish'],'6':['plane','sun','house'],'7':['rainbow','sun','flower'],'8':['bed','book','chair','ball'],'9':['book','school','sun'],'10':['cat','house','fish'],'12':['house','flower','tree'],'13':['cake','balloon','flower'],'15':['train','plane','car','boat','bus','bike'],'review':['book','pencil','ball']};
+
+/* extra lessons */
+var EXTRA=[
+{id:'a1',label:'نَصٌّ إِضَافِيٌّ',title:'الْحَيَوَانَاتُ',tint:3,art:['cat','fish','bird','rabbit'],
+ text:'فِي حَدِيقَةِ سَامِي حَيَوَانَاتٌ كَثِيرَةٌ. قِطَّةٌ بُرْتُقَالِيَّةٌ تُحِبُّ اللَّبَنَ، وَسَمَكَةٌ صَغِيرَةٌ تَسْبَحُ فِي الْمَاءِ، وَعُصْفُورٌ أَزْرَقُ يُغَرِّدُ عَلَى الشَّجَرَةِ، وَأَرْنَبٌ أَبْيَضُ يَأْكُلُ الْجَزَرَ.',
+ vocab:[{t:'قِطَّةٌ',i:'cat'},{t:'سَمَكَةٌ',i:'fish'},{t:'عُصْفُورٌ',i:'bird'},{t:'أَرْنَبٌ',i:'rabbit'}],
+ qs:[
+ {t:'mcq',q:'أَيُّ حَيَوَانٍ يُغَرِّدُ عَلَى الشَّجَرَةِ؟',o:['عُصْفُورٌ','قِطَّةٌ','سَمَكَةٌ'],a:0},
+ {t:'mcq',q:'أَيْنَ تَسْبَحُ السَّمَكَةُ؟',o:['فِي الْمَاءِ','عَلَى الشَّجَرَةِ','فِي الْغُرْفَةِ'],a:0},
+ {t:'mcq',q:'مَاذَا تُحِبُّ الْقِطَّةُ؟',o:['اللَّبَنَ','الْجَزَرَ','الْعُشْبَ'],a:0},
+ {t:'mcq',q:'مَا لَوْنُ الْأَرْنَبِ فِي النَّصِّ؟',o:['أَبْيَضُ','أَزْرَقُ','أَسْوَدُ'],a:0},
+ {t:'mcq',q:'مَاذَا يَأْكُلُ الْأَرْنَبُ؟',o:['الْجَزَرَ','السَّمَكَ','اللَّبَنَ'],a:0},
+ {t:'fill',q:'الْعُصْفُورُ ___ عَلَى الشَّجَرَةِ.',o:['يُغَرِّدُ','يَسْبَحُ'],a:0},
+ {t:'fill',q:'السَّمَكَةُ ___ فِي الْمَاءِ.',o:['تَسْبَحُ','تَطِيرُ'],a:0},
+ {t:'order',q:'رَتِّبِ الْكَلِمَاتِ لِتَكُونَ جُمْلَةً.',w:['الْقِطَّةُ','تُحِبُّ','اللَّبَنَ']}
+ ]},
+{id:'a2',label:'نَصٌّ إِضَافِيٌّ',title:'الْفَوَاكِهُ',tint:2,art:['apple','banana','orange','strawberry'],
+ text:'ذَهَبَ سَامِي مَعَ أُمِّهِ إِلَى السُّوقِ. اِشْتَرَتِ الْأُمُّ تُفَّاحًا أَحْمَرَ وَمَوْزًا أَصْفَرَ وَبُرْتُقَالًا حُلْوًا. وَقَالَ سَامِي: أَنَا أُحِبُّ الْفَرَاوِلَةَ، لَوْنُهَا أَحْمَرُ وَطَعْمُهَا لَذِيذٌ.',
+ vocab:[{t:'تُفَّاحٌ',i:'apple'},{t:'مَوْزٌ',i:'banana'},{t:'بُرْتُقَالٌ',i:'orange'},{t:'فَرَاوِلَةٌ',i:'strawberry'},{t:'عِنَبٌ',i:'grapes'}],
+ qs:[
+ {t:'mcq',q:'مَعَ مَنْ ذَهَبَ سَامِي إِلَى السُّوقِ؟',o:['مَعَ أُمِّهِ','مَعَ مُعَلِّمِهِ','وَحْدَهُ'],a:0,im:false},
+ {t:'mcq',q:'مَا لَوْنُ الْمَوْزِ؟',o:['أَصْفَرُ','أَحْمَرُ','أَخْضَرُ'],a:0},
+ {t:'mcq',q:'مَا لَوْنُ التُّفَّاحِ فِي النَّصِّ؟',o:['أَحْمَرُ','أَصْفَرُ','أَزْرَقُ'],a:0},
+ {t:'mcq',q:'كَيْفَ الْبُرْتُقَالُ فِي النَّصِّ؟',o:['حُلْوٌ','مُرٌّ','بَارِدٌ'],a:0},
+ {t:'mcq',q:'مَا الْفَاكِهَةُ الَّتِي يُحِبُّهَا سَامِي؟',o:['الْفَرَاوِلَةُ','الْمَوْزُ','الْبُرْتُقَالُ'],a:0},
+ {t:'mcq',q:'أَيُّ فَاكِهَةٍ لَوْنُهَا أَصْفَرُ؟',o:['الْمَوْزُ','التُّفَّاحُ','الْفَرَاوِلَةُ'],a:0},
+ {t:'fill',q:'طَعْمُ الْفَرَاوِلَةِ ___ .',o:['لَذِيذٌ','مُرٌّ'],a:0,im:false},
+ {t:'order',q:'رَتِّبِ الْكَلِمَاتِ لِتَكُونَ جُمْلَةً.',w:['أَنَا','أُحِبُّ','الْفَرَاوِلَةَ']}
+ ]},
+{id:'a3',label:'نَصٌّ إِضَافِيٌّ',title:'أَدَوَاتِي الْمَدْرَسِيَّةُ',tint:6,art:['book','pencil','bag','ruler'],
+ text:'فِي حَقِيبَةِ سَلْمَى كِتَابٌ جَدِيدٌ وَقَلَمٌ أَصْفَرُ وَمِسْطَرَةٌ طَوِيلَةٌ. تَضَعُ سَلْمَى حَقِيبَتَهَا عَلَى الْمَكْتَبِ كُلَّ صَبَاحٍ، ثُمَّ تَذْهَبُ إِلَى الْمَدْرَسَةِ.',
+ vocab:[{t:'كِتَابٌ',i:'book'},{t:'قَلَمٌ',i:'pencil'},{t:'حَقِيبَةٌ',i:'bag'},{t:'مِسْطَرَةٌ',i:'ruler'}],
+ qs:[
+ {t:'mcq',q:'مَاذَا فِي حَقِيبَةِ سَلْمَى؟',o:['كِتَابٌ وَقَلَمٌ وَمِسْطَرَةٌ','كُرَةٌ وَسَمَكَةٌ','تُفَّاحٌ فَقَطْ'],a:0},
+ {t:'mcq',q:'مَا لَوْنُ الْقَلَمِ؟',o:['أَصْفَرُ','أَحْمَرُ','أَزْرَقُ'],a:0},
+ {t:'mcq',q:'كَيْفَ الْمِسْطَرَةُ؟',o:['طَوِيلَةٌ','قَصِيرَةٌ','صَغِيرَةٌ جِدًّا'],a:0},
+ {t:'mcq',q:'أَيْنَ تَضَعُ سَلْمَى حَقِيبَتَهَا؟',o:['عَلَى الْمَكْتَبِ','تَحْتَ السَّرِيرِ','فِي الْحَدِيقَةِ'],a:0,im:false},
+ {t:'mcq',q:'بِمَاذَا نَكْتُبُ؟',o:['بِالْقَلَمِ','بِالْكُرَةِ','بِالْحَقِيبَةِ'],a:0},
+ {t:'mcq',q:'مَاذَا نَقْرَأُ؟',o:['الْكِتَابَ','الْقَلَمَ','الْمِسْطَرَةَ'],a:0},
+ {t:'fill',q:'تَذْهَبُ سَلْمَى إِلَى ___ .',o:['الْمَدْرَسَةِ','الْمَلْعَبِ'],a:0,im:false},
+ {t:'order',q:'رَتِّبِ الْكَلِمَاتِ لِتَكُونَ جُمْلَةً.',w:['فِي الْحَقِيبَةِ','كِتَابٌ','جَدِيدٌ']}
+ ]},
+{id:'a4',label:'نَصٌّ إِضَافِيٌّ',title:'فِي الْحَدِيقَةِ',tint:5,art:['sun','flower','tree','butterfly'],
+ text:'اَلشَّمْسُ مُشْرِقَةٌ فِي السَّمَاءِ، وَسَامِي فِي الْحَدِيقَةِ. يَرَى شَجَرَةً كَبِيرَةً وَزَهْرَةً وَرْدِيَّةً، وَفَرَاشَةً مُلَوَّنَةً تَطِيرُ فَوْقَ الْأَزْهَارِ. مَا أَجْمَلَ الْحَدِيقَةَ!',
+ vocab:[{t:'شَمْسٌ',i:'sun'},{t:'شَجَرَةٌ',i:'tree'},{t:'زَهْرَةٌ',i:'flower'},{t:'فَرَاشَةٌ',i:'butterfly'}],
+ qs:[
+ {t:'mcq',q:'أَيْنَ سَامِي؟',o:['فِي الْحَدِيقَةِ','فِي الْمَطْعَمِ','فِي الْقِطَارِ'],a:0},
+ {t:'mcq',q:'مَاذَا فِي السَّمَاءِ؟',o:['الشَّمْسُ','السَّمَكَةُ','السَّيَّارَةُ'],a:0},
+ {t:'mcq',q:'كَيْفَ الشَّجَرَةُ؟',o:['كَبِيرَةٌ','صَغِيرَةٌ','بَعِيدَةٌ'],a:0},
+ {t:'mcq',q:'مَا لَوْنُ الزَّهْرَةِ؟',o:['وَرْدِيَّةٌ','زَرْقَاءُ','سَوْدَاءُ'],a:0},
+ {t:'mcq',q:'مَاذَا يَرَى سَامِي فَوْقَ الْأَزْهَارِ؟',o:['فَرَاشَةً','عُصْفُورًا','قِطَّةً'],a:0},
+ {t:'fill',q:'الْفَرَاشَةُ ___ فَوْقَ الْأَزْهَارِ.',o:['تَطِيرُ','تَسْبَحُ'],a:0},
+ {t:'fill',q:'سَامِي فِي ___ .',o:['الْحَدِيقَةِ','الْمَدْرَسَةِ'],a:0,im:false},
+ {t:'order',q:'رَتِّبِ الْكَلِمَاتِ لِتَكُونَ جُمْلَةً.',w:['مَا','أَجْمَلَ','الْحَدِيقَةَ']}
+ ]}
+];
+LESSONS.forEach(function(l){if(ARTMAP[l.id])l.art=ARTMAP[l.id];});
+(function(){var ri=LESSONS.findIndex(function(l){return l.id==='review';});LESSONS.splice.apply(LESSONS,[ri,0].concat(EXTRA));})();
+LESSONS.forEach(function(l,i){l.label='النَّصُّ '+(i+1);});
+</script>
+
+<script>
+(function(){
+'use strict';
+var KEY='qnf-progress-v1', PREF='qnf-prefs-v1';
+var progress={}, prefs={size:1,tashkeel:true,sound:true};
+try{progress=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){progress={};}
+try{var p=JSON.parse(localStorage.getItem(PREF)||'{}');if(p&&typeof p==='object'){if(typeof p.size==='number')prefs.size=Math.max(0,Math.min(3,p.size));if(typeof p.tashkeel==='boolean')prefs.tashkeel=p.tashkeel;if(typeof p.sound==='boolean')prefs.sound=p.sound;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(progress));}catch(e){}}
+function savePrefs(){try{localStorage.setItem(PREF,JSON.stringify(prefs));}catch(e){}}
+
+var SIZES=[26,30,36,42];
+var $view=document.getElementById('view'),$stars=document.getElementById('hdr-stars'),$live=document.getElementById('live');
+var S={view:'home'};
+
+function strip(s){return s.replace(/[ً-ٰٟ]/g,'');}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function announce(t){$live.textContent='';setTimeout(function(){$live.textContent=t;},30);}
+
+/* ---------- sounds & effects ---------- */
+var AC=null,NB=null,lastKey='',pendingFx=null;
+function ac(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}if(AC&&AC.state==='suspended')AC.resume();}catch(e){AC=null;}return AC;}
+function tone(a,f,t,d,type,vol,f2,lp){
+  var o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  if(lp){var fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);fl.connect(g);}else o.connect(g);
+  g.connect(a.destination);o.start(t);o.stop(t+d+.05);
+  return o;
+}
+function clap(a,t,vol){
+  if(!NB){NB=a.createBuffer(1,Math.floor(a.sampleRate*.2),a.sampleRate);var d=NB.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+  var s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();
+  s.buffer=NB;s.playbackRate.value=.8+Math.random()*.6;
+  f.type='bandpass';f.frequency.value=1200+Math.random()*2200;f.Q.value=.7;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.07+Math.random()*.05);
+  s.connect(f);f.connect(g);g.connect(a.destination);s.start(t);s.stop(t+.2);
+}
+function applause(a,t,dur,vol){
+  var n=Math.round(dur*26);
+  for(var i=0;i<n;i++){var p=i/n,env=Math.sin(Math.PI*Math.min(1,p*1.15));clap(a,t+p*dur+Math.random()*.03,vol*(.35+.65*env)*(.6+Math.random()*.4));}
+}
+var SND={
+ good:function(){var a=prefs.sound&&ac();if(!a)return;var t=a.currentTime+.02;
+  [523.25,659.25,783.99,1046.5].forEach(function(f,i){tone(a,f,t+i*.085,.35,'triangle',.16);});
+  applause(a,t+.05,1.3,.5);},
+ bad:function(){var a=prefs.sound&&ac();if(!a)return;var t=a.currentTime+.02;
+  [[392,0],[370,.3],[349,.6]].forEach(function(n){tone(a,n[0],t+n[1],.28,'sawtooth',.12,n[0]*.97,900);});
+  var o=tone(a,330,t+.92,.8,'sawtooth',.13,262,800);
+  var l=a.createOscillator(),lg=a.createGain();l.frequency.value=6;lg.gain.value=7;l.connect(lg);lg.connect(o.frequency);l.start(t+.92);l.stop(t+1.75);},
+ win:function(st){var a=prefs.sound&&ac();if(!a)return;var t=a.currentTime+.02;
+  var seq=[523.25,659.25,783.99,1046.5,1318.5,1568];
+  (st>1?seq:seq.slice(0,3)).forEach(function(f,i){tone(a,f,t+i*.11,.45,'triangle',.15);});
+  applause(a,t+.1,st===3?2.2:st===2?1.5:.8,.5);},
+ blip:function(){var a=ac();if(!a)return;tone(a,880,a.currentTime+.01,.15,'sine',.12);}
+};
+function burst(el,count){
+  try{
+    if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    var L=document.getElementById('fxlayer');
+    if(!L){L=document.createElement('div');L.id='fxlayer';L.setAttribute('aria-hidden','true');document.body.appendChild(L);}
+    var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    var cols=['#fbd53a','#ff5d8f','#22c55e','#38bdf8','#a855f7','#f97316','#ffffff'],made=[];
+    for(var i=0;i<(count||32);i++){
+      var c=document.createElement('i');c.className='cf'+(i%3===0?' st':'');
+      c.style.left=x+'px';c.style.top=y+'px';c.style.background=cols[i%cols.length];
+      var ang=Math.random()*Math.PI*2,dist=70+Math.random()*190;
+      c.style.setProperty('--dx',Math.cos(ang)*dist+'px');
+      c.style.setProperty('--dy',(Math.sin(ang)*dist*.8-60)+'px');
+      c.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+      c.style.animationDelay=(Math.random()*.12)+'s';
+      L.appendChild(c);made.push(c);
+    }
+    setTimeout(function(){made.forEach(function(c){if(c.parentNode)c.parentNode.removeChild(c);});},1800);
+  }catch(e){}
+}
+function applyFx(fx){
+  var v=$view;
+  if(fx.t==='good'){
+    var fb=v.querySelector('.fb.ok');if(fb)fb.classList.add('fx-good');
+    var o=v.querySelector('.opt.ok');
+    if(o){o.classList.add('fx-ok');burst(o,34);}
+    else{
+      Array.prototype.forEach.call(v.querySelectorAll('.wchip.ok'),function(w,k){w.style.setProperty('--k',k);w.classList.add('fx-wave');});
+      var ln=v.querySelector('.line');if(ln)burst(ln,34);
+    }
+  }else if(fx.t==='bad'){
+    var b=v.querySelector('.opt.bad[data-i="'+fx.i+'"]')||v.querySelector('.line');
+    if(b)b.classList.add('fx-bad');
+    var fb2=v.querySelector('.fb.bad');if(fb2)fb2.classList.add('fx-bad');
+  }
+}
+
+/* ---------- icons ---------- */
+function star(on,size){return '<svg viewBox="0 0 24 24" width="'+size+'" height="'+size+'" aria-hidden="true"><path class="'+(on?'st-on':'st-off')+'" stroke-width="1.6" stroke-linejoin="round" d="M12 2.8l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.4l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.9z"/></svg>';}
+function starRow(n,size){var s='';for(var i=0;i<3;i++)s+=star(i<n,size);return '<span class="stars" aria-hidden="true">'+s+'</span>';}
+var ICON={
+ check:'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ x:'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+ fwd:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ back:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ speaker:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+
+function sceneSVG(pos){
+  var ball=pos==='above'?{x:120,y:76}:pos==='under'?{x:120,y:129}:{x:196,y:129};
+  return '<svg viewBox="0 0 240 160" role="img" aria-label="صورة كرة وكرسي">'+
+  '<line x1="16" y1="144" x2="224" y2="144" stroke="#9a8f80" stroke-width="3" stroke-linecap="round"/>'+
+  '<g fill="#c58b4e" stroke="#7a4f22" stroke-width="2">'+
+  '<rect x="84" y="34" width="8" height="58" rx="2"/><rect x="148" y="34" width="8" height="58" rx="2"/>'+
+  '<rect x="84" y="34" width="72" height="10" rx="2"/><rect x="84" y="54" width="72" height="8" rx="2"/>'+
+  '<rect x="78" y="90" width="84" height="11" rx="3"/>'+
+  '<rect x="84" y="101" width="8" height="43" rx="2"/><rect x="148" y="101" width="8" height="43" rx="2"/></g>'+
+  '<circle cx="'+ball.x+'" cy="'+ball.y+'" r="14" fill="#e03131" stroke="#8f1b1b" stroke-width="2"/>'+
+  '<path d="M'+(ball.x-14)+' '+ball.y+'h28M'+ball.x+' '+(ball.y-14)+'v28" stroke="#fff" stroke-width="2" opacity=".75"/></svg>';
+}
+
+/* ---------- progress helpers ---------- */
+function totalStars(){var t=0;for(var k in progress){if(progress[k]&&progress[k].stars)t+=progress[k].stars;}return t;}
+function doneCount(){return LESSONS.filter(function(l){return progress[l.id];}).length;}
+function ar(n){return String(n);}
+function updateHeader(){$stars.innerHTML=star(true,30)+'<span>'+ar(totalStars())+'</span>';$stars.setAttribute('aria-label','مجموع النجوم: '+totalStars());}
+
+/* ---------- views ---------- */
+function lessonCard(l,nextId){
+  var pr=progress[l.id];
+  var foot=pr?'<span>مُنْجَزٌ</span>'+starRow(pr.stars,22):'<span>'+ar(l.qs.length)+' أَسْئِلَةٍ</span>';
+  return '<a class="lcard t'+l.tint+'" href="#lesson-'+l.id+'">'+
+    '<span class="lbox">'+art((l.art||[])[0],84)+'</span>'+
+    '<span class="pill">'+l.label+'</span><h3>'+l.title+'</h3>'+
+    '<div class="lfoot">'+foot+(l.id===nextId&&!pr?'<span class="next">التَّالِي</span>':'')+'</div></a>';
+}
+var FLOWERS=[[40,100,'#ff7bac'],[112,108,'#fbd53a'],[192,98,'#fb923c'],[262,108,'#a78bfa'],[332,100,'#ff7bac'],[384,108,'#fbd53a']].map(function(f){
+  return '<path d="M'+f[0]+' '+f[1]+'v26" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/><circle cx="'+f[0]+'" cy="'+(f[1]-2)+'" r="6.5" fill="'+f[2]+'"/><circle cx="'+f[0]+'" cy="'+(f[1]-2)+'" r="2.4" fill="#fff"/>';
+}).join('');
+var HILLS='<svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 60C50 20 110 30 170 55S300 25 400 50V130H0Z" fill="#9af0b8"/><path d="M0 92C70 56 150 86 230 70S350 60 400 86V130H0Z" fill="#4ade80"/>'+FLOWERS+'</svg>';
+function homeHTML(){
+  var done=doneCount(),n=LESSONS.length;
+  var nextL=LESSONS.filter(function(l){return !progress[l.id];})[0]||LESSONS[0];
+  var cta=done===0?'اِبْدَأِ الْآنَ':done<n?'النَّصُّ التَّالِي: '+nextL.title:'أَعِدْ مِنَ الْبِدَايَةِ';
+  var cards=LESSONS.map(function(l){return lessonCard(l,nextL.id);}).join('');
+  var pct=Math.round(done/n*100);
+  var resetBlock=S.confirmReset
+    ?'<span>هَلْ تُرِيدُ مَسْحَ كُلِّ النُّجُومِ؟</span><span><button class="btn btn-line" data-act="reset-yes">نَعَمْ، امْسَحْ</button> <button class="btn btn-ghost" data-act="reset-no">إِلْغَاءٌ</button></span>'
+    :'<span>تَقَدُّمُكَ مَحْفُوظٌ فِي هَذَا الْمُتَصَفِّحِ.</span><button class="btn btn-ghost" data-act="reset-ask">مَسْحُ التَّقَدُّمِ</button>';
+  var mega='<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M6 19h10l18-10v30L16 29H6z" fill="#ef476f" stroke="#a61e4d" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 29l3 11h6l-3-11" fill="#f78fb3" stroke="#a61e4d" stroke-width="2.5" stroke-linejoin="round"/><path d="M39 17c3 4 3 10 0 14" fill="none" stroke="#a61e4d" stroke-width="3" stroke-linecap="round"/></svg>';
+  var play='<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M16 5v14L5 12z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  return ''+
+  '<div class="homewrap"><div class="skyfx" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i></div>'+
+  '<div class="wrap">'+
+   '<section class="hero3d" aria-label="مرحبا">'+
+    '<div class="hero-txt"><p class="hi">أَهْلًا بِكَ يَا بَطَلُ</p>'+
+     '<h1 class="big"><span class="num">'+ar(n)+'</span>نَصًّا مُصَوَّرًا</h1>'+
+     '<p class="tag2">اِقْرَأْ.. وَافْهَمْ.. وَاجْمَعِ النُّجُومَ</p>'+
+     '<div class="chips2"><span class="stat">'+star(true,22)+'<span>'+ar(totalStars())+'</span></span><span class="stat">'+ar(done)+' / '+ar(n)+' نُصُوصٍ</span></div></div>'+
+    '<div class="hero-art" aria-hidden="true"><span class="bubble">'+art('rainbow',120)+'</span>'+
+     '<span class="fl f1">'+art('ball',48)+'</span><span class="fl f2">'+art('cat',46)+'</span><span class="fl f3 hide-s">'+art('book',44)+'</span></div>'+
+    '<button class="cta3d" data-act="open" data-id="'+nextL.id+'"><span>'+cta+'</span>'+play+'</button>'+
+   '</section>'+
+   '<div class="tip">'+mega+'<span>نَصِيحَةٌ: اِقْرَأِ النَّصَّ مَرَّتَيْنِ قَبْلَ الْأَسْئِلَةِ.</span></div>'+
+   '<div class="prog" id="lessons"><div class="txt"><b>أَنْجَزْتَ '+ar(done)+' مِنْ '+ar(n)+' نُصُوصٍ</b>'+
+     '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+done+'"><i style="width:'+pct+'%"></i></div></div>'+
+     '<div style="display:flex;align-items:center;gap:8px;font-size:24px;font-weight:800;color:var(--ink)">'+star(true,34)+'<span>'+ar(totalStars())+' / '+ar(n*3)+'</span></div></div>'+
+   '<h2 class="h2">النُّصُوصُ</h2><p class="lead">اِخْتَرْ نَصًّا وَاقْرَأْهُ، ثُمَّ أَجِبْ عَنِ الْأَسْئِلَةِ.</p>'+
+   '<div class="grid">'+cards+'</div>'+
+   '<div class="foot">'+resetBlock+'</div>'+
+  '</div><div class="hills">'+HILLS+'</div></div>';
+}
+
+function passageText(l){return prefs.tashkeel?l.text:strip(l.text);}
+function vocabHTML(l){
+  if(!l.vocab||!l.vocab.length)return '';
+  var chips=l.vocab.map(function(v){
+    if(Array.isArray(v))return '<span class="chip"><span class="sw" style="background:'+v[1]+'"></span>'+v[0]+'</span>';
+    if(v&&v.t)return '<span class="chip">'+art(v.i,40)+v.t+'</span>';
+    var ic=iconFor(v);
+    return '<span class="chip">'+(ic?art(ic,40):'')+v+'</span>';
+  }).join('');
+  return '<section class="vocab"><h2>أَحْفَظُ</h2><div class="chips">'+chips+'</div></section>';
+}
+function readHTML(l){
+  var canSpeak='speechSynthesis' in window;
+  return '<div class="wrap narrow page">'+
+   '<a class="back" href="#home">'+ICON.back+'<span>النُّصُوصُ</span></a><br>'+
+   '<span class="tag">'+l.label+'</span><h1 class="title">'+l.title+'</h1>'+
+   banner(l)+'<section class="card read-card" style="--fs:'+SIZES[prefs.size]+'px">'+
+    '<div class="tools" role="group" aria-label="أدوات القراءة">'+
+     (canSpeak?'<button class="btn btn-ghost" data-act="speak">'+ICON.speaker+'<span>اِسْتَمِعْ</span></button>':'')+
+     '<button class="btn btn-ghost" data-act="smaller" aria-label="تصغير الخط"'+(prefs.size===0?' disabled':'')+'>أ -</button>'+
+     '<button class="btn btn-ghost" data-act="bigger" aria-label="تكبير الخط"'+(prefs.size===3?' disabled':'')+'>أ +</button>'+
+     '<button class="btn btn-ghost" data-act="tashkeel" aria-pressed="'+(!prefs.tashkeel)+'">إِخْفَاءُ التَّشْكِيلِ</button>'+
+    '</div>'+
+    '<p class="passage" id="passage">'+passageText(l)+'</p>'+
+   '</section>'+
+   vocabHTML(l)+
+   '<div class="actions"><button class="btn btn-primary" data-act="start" data-focus>أَنَا جَاهِزٌ لِلْأَسْئِلَةِ ('+ar(l.qs.length)+')</button></div>'+
+  '</div>';
+}
+
+function initQ(q){
+  if(q.t==='order'){
+    var idx=q.w.map(function(_,i){return i;}),pool=shuffle(idx),tries=0;
+    while(q.w.length>1&&pool.every(function(v,i){return v===i;})&&tries++<20)pool=shuffle(idx);
+    return {pool:pool,line:[],tries:0,solved:false,msg:''};
+  }
+  return {perm:shuffle(q.o.map(function(_,i){return i;})),wrong:[],tries:0,solved:false,msg:''};
+}
+function openLesson(l){
+  S={view:'lesson',lesson:l,stage:'read',qi:0,qs:l.qs.map(initQ),showText:false};
+  render('[data-focus]');window.scrollTo(0,0);
+}
+function startQuiz(){S.stage='quiz';S.qi=0;S.qs=S.lesson.qs.map(initQ);S.showText=false;render('[data-qfocus]');window.scrollTo(0,0);}
+
+function choiceHTML(q,st){
+  var prompt=q.q;
+  if(q.t==='fill'){
+    var blank='<span class="blank'+(st.solved?' filled':'')+'">'+(st.solved?q.o[q.a]:'&nbsp;')+'</span>';
+    prompt=q.q.replace('___',blank);
+  }
+  var extra='';
+  var oic=optIcons(q);
+  if(!oic&&!q.sw&&!q.sc&&q.im!==false){var qi=iconFor(q.q);if(qi)extra+='<div class="tile qimg">'+art(qi,90)+'</div>';}
+  if(q.sw)extra+='<div class="swatch" style="background:'+q.sw+'" role="img" aria-label="دائرة ملونة"></div>';
+  if(q.sc)extra+='<div class="scene">'+sceneSVG(q.sc)+'</div>';
+  var opts=st.perm.map(function(i){
+    var isWrong=st.wrong.indexOf(i)>-1,isOk=st.solved&&i===q.a;
+    var cls='opt'+(oic?' big':'')+(isOk?' ok':isWrong?' bad':st.solved?' dim':'');
+    var icon=isOk?ICON.check:isWrong?ICON.x:'';
+    return '<button class="'+cls+'" data-act="pick" data-i="'+i+'"'+(st.solved||isWrong?' disabled':'')+'><span class="olab">'+(oic?'<span class="tile">'+art(oic[i],44)+'</span>':'')+'<span>'+q.o[i]+'</span></span>'+icon+'</button>';
+  }).join('');
+  return '<p class="prompt">'+prompt+'</p>'+extra+'<div class="opts">'+opts+'</div>';
+}
+function orderHTML(q,st){
+  var line=st.line.map(function(wi,k){
+    return '<button class="wchip on'+(st.solved?' ok':'')+'" data-act="unplace" data-k="'+k+'"'+(st.solved?' disabled':'')+'>'+q.w[wi]+'</button>';
+  }).join('');
+  var pool=st.pool.map(function(wi){return '<button class="wchip" data-act="place" data-w="'+wi+'">'+q.w[wi]+'</button>';}).join('');
+  var ready=st.line.length===q.w.length;
+  return '<p class="prompt">'+q.q+'</p>'+
+   '<div class="line" aria-label="جملتك">'+(line||'<span class="ph">اِضْغَطْ عَلَى الْكَلِمَاتِ بِالتَّرْتِيبِ</span>')+'</div>'+
+   (st.solved?'':'<div class="pool" aria-label="الكلمات">'+pool+'</div>'+
+   '<div class="actions" style="margin-top:0"><button class="btn btn-primary" data-act="check"'+(ready?'':' disabled')+'>تَحَقَّقْ</button>'+
+   '<button class="btn btn-line" data-act="clear"'+(st.line.length?'':' disabled')+'>مَسْحٌ</button></div>');
+}
+function quizHTML(){
+  var l=S.lesson,n=l.qs.length,q=l.qs[S.qi],st=S.qs[S.qi];
+  var segs=l.qs.map(function(_,i){return '<span class="seg'+(i<S.qi?' done':i===S.qi?' cur':'')+'"></span>';}).join('');
+  var body=q.t==='order'?orderHTML(q,st):choiceHTML(q,st);
+  var fb=st.solved?'<p class="fb ok">'+ICON.check+'<span>أَحْسَنْتَ!</span></p>':
+         st.msg?'<p class="fb bad">'+ICON.x+'<span>'+st.msg+'</span></p>':'<p class="fb"></p>';
+  var last=S.qi===n-1;
+  var next=st.solved?'<div class="actions"><button class="btn btn-primary" data-act="next" data-qfocus>'+(last?'اِعْرِضِ النَّتِيجَةَ':'السُّؤَالُ التَّالِي')+'</button></div>':'';
+  var reread='<div class="reread"><button class="btn btn-ghost" data-act="toggletext" aria-expanded="'+S.showText+'">'+(S.showText?'إِخْفَاءُ النَّصِّ':'أُعِيدُ قِرَاءَةَ النَّصِّ')+'</button>'+
+    (S.showText?'<p class="passage">'+passageText(l)+'</p>':'')+'</div>';
+  return '<div class="wrap narrow page">'+
+   '<a class="back" href="#home">'+ICON.back+'<span>النُّصُوصُ</span></a>'+
+   '<div class="qnum"><span class="tag">'+l.label+' · '+l.title+'</span><span style="color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums">السُّؤَالُ '+ar(S.qi+1)+' مِنْ '+ar(n)+'</span></div>'+
+   '<div class="segs" role="progressbar" aria-valuemin="1" aria-valuemax="'+n+'" aria-valuenow="'+(S.qi+1)+'">'+segs+'</div>'+
+   (l.kind==='review'?'':reread)+
+   '<section class="card qcard" id="qcard">'+body+fb+next+'</section></div>';
+}
+function resultHTML(){
+  var r=S.result,l=S.lesson;
+  var msg=r.stars===3?'مُمْتَازٌ! أَحْسَنْتَ يَا بَطَلُ':r.stars===2?'جَيِّدٌ جِدًّا! وَاصِلْ':'أَنْهَيْتَ النَّصَّ! حَاوِلْ مَرَّةً أُخْرَى لِتَنَالَ نُجُومًا أَكْثَرَ';
+  var idx=LESSONS.indexOf(l),nl=LESSONS[idx+1];
+  return '<div class="wrap narrow page"><section class="card result">'+
+   banner(l)+'<div class="stars" aria-hidden="true">'+star(r.stars>0,56)+star(r.stars>1,56)+star(r.stars>2,56)+'</div>'+
+   '<h1>'+msg+'</h1>'+
+   '<p>أَجَبْتَ عَنْ '+ar(r.good)+' مِنْ '+ar(r.n)+' أَسْئِلَةٍ بِشَكْلٍ صَحِيحٍ مِنَ الْمُحَاوَلَةِ الْأُولَى.</p>'+
+   '<div class="actions">'+(nl?'<button class="btn btn-primary" data-act="open" data-id="'+nl.id+'" data-focus>النَّصُّ التَّالِي</button>':'')+
+   '<button class="btn btn-line" data-act="retry"'+(nl?'':' data-focus')+'>أُعِيدُ الْأَسْئِلَةَ</button>'+
+   '<a class="btn btn-line" href="#home">كُلُّ النُّصُوصِ</a></div></section></div>';
+}
+
+function render(focusSel){
+  var html;
+  if(S.view==='home')html=homeHTML();
+  else if(S.stage==='read')html=readHTML(S.lesson);
+  else if(S.stage==='quiz')html=quizHTML();
+  else html=resultHTML();
+  $view.innerHTML=html;
+  updateHeader();
+  var key=S.view+'|'+(S.lesson?S.lesson.id:'')+'|'+(S.stage||'')+'|'+(S.qi||0);
+  var fresh=key!==lastKey;lastKey=key;
+  $view.classList.toggle('intro',fresh&&S.view==='home');
+  Array.prototype.forEach.call($view.querySelectorAll('.lcard'),function(el,i){el.style.setProperty('--i',i);});
+  if(fresh&&S.view!=='home'){var f0=$view.firstElementChild;if(f0){f0.classList.remove('enter');void f0.offsetWidth;f0.classList.add('enter');}}
+  var fx=pendingFx;pendingFx=null;if(fx)applyFx(fx);
+  if(focusSel){var el=$view.querySelector(focusSel);if(el&&el.focus)el.focus({preventScroll:true});}
+}
+
+/* ---------- logic ---------- */
+function finish(){
+  var l=S.lesson,n=l.qs.length;
+  var good=S.qs.filter(function(s){return s.tries===0;}).length;
+  var ratio=good/n,stars=ratio>=0.85?3:ratio>=0.5?2:1;
+  var prev=progress[l.id];
+  if(!prev||stars>prev.stars||(stars===prev.stars&&good>prev.score))progress[l.id]={stars:stars,score:good,total:n};
+  save();
+  S.result={good:good,n:n,stars:stars};S.stage='result';
+  render('[data-focus]');window.scrollTo(0,0);
+  SND.win(stars);
+  if(stars>1){var hs=$view.querySelector('.result .stars');if(hs)setTimeout(function(){burst(hs,48);},350);}
+  $stars.classList.remove('bump');void $stars.offsetWidth;$stars.classList.add('bump');
+  announce('انتهى النص. حصلت على '+stars+' نجوم');
+}
+function speak(){
+  try{
+    if(speechSynthesis.speaking){speechSynthesis.cancel();return;}
+    var u=new SpeechSynthesisUtterance(S.lesson.text);u.lang='ar-SA';u.rate=0.8;speechSynthesis.speak(u);
+  }catch(e){}
+}
+function route(){
+  try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}
+  var m=/^#lesson-(.+)$/.exec(location.hash||'');
+  if(m){
+    var l=LESSONS.filter(function(x){return x.id===m[1];})[0];
+    if(l){openLesson(l);return;}
+  }
+  S={view:'home'};render();window.scrollTo(0,0);
+}
+function openById(id){
+  var h='#lesson-'+id;
+  if(location.hash===h)route();else location.hash=h;
+}
+
+$view.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  var act=b.getAttribute('data-act');
+  if(act==='open'){openById(b.getAttribute('data-id'));return;}
+  if(act==='scroll'){var t=document.getElementById('lessons');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(act==='reset-ask'){S.confirmReset=true;render();return;}
+  if(act==='reset-no'){S.confirmReset=false;render();return;}
+  if(act==='reset-yes'){progress={};save();S.confirmReset=false;render();return;}
+  if(S.view!=='lesson')return;
+  var l=S.lesson;
+  if(act==='speak'){speak();return;}
+  if(act==='smaller'){prefs.size=Math.max(0,prefs.size-1);savePrefs();render('[data-act="smaller"]');return;}
+  if(act==='bigger'){prefs.size=Math.min(3,prefs.size+1);savePrefs();render('[data-act="bigger"]');return;}
+  if(act==='tashkeel'){prefs.tashkeel=!prefs.tashkeel;savePrefs();render('[data-act="tashkeel"]');return;}
+  if(act==='start'){startQuiz();return;}
+  if(act==='retry'){startQuiz();return;}
+  if(act==='toggletext'){S.showText=!S.showText;render('[data-act="toggletext"]');return;}
+  var q=l.qs[S.qi],st=S.qs[S.qi];
+  if(act==='pick'){
+    var i=parseInt(b.getAttribute('data-i'),10);
+    if(i===q.a){st.solved=true;st.msg='';pendingFx={t:'good'};SND.good();render('[data-qfocus]');announce('أحسنت');}
+    else{st.tries++;st.wrong.push(i);st.msg='حَاوِلْ مَرَّةً أُخْرَى';pendingFx={t:'bad',i:i};SND.bad();render('#qcard .opt:not(:disabled)');announce('حاول مرة أخرى');}
+    return;
+  }
+  if(act==='place'){
+    var w=parseInt(b.getAttribute('data-w'),10);
+    st.pool=st.pool.filter(function(x){return x!==w;});st.line.push(w);st.msg='';
+    render(st.pool.length?'#qcard .pool .wchip':'[data-act="check"]');return;
+  }
+  if(act==='unplace'){
+    var k=parseInt(b.getAttribute('data-k'),10),w2=st.line[k];
+    st.line.splice(k,1);st.pool.push(w2);st.msg='';render('#qcard .pool .wchip:last-child');return;
+  }
+  if(act==='clear'){st.pool=st.pool.concat(st.line);st.line=[];st.msg='';render('#qcard .pool .wchip');return;}
+  if(act==='check'){
+    var okOrder=st.line.every(function(wi,idx){return wi===idx;});
+    if(okOrder){st.solved=true;st.msg='';pendingFx={t:'good'};SND.good();render('[data-qfocus]');announce('أحسنت');}
+    else{st.tries++;st.msg='الْجُمْلَةُ لَيْسَتْ صَحِيحَةً بَعْدُ. غَيِّرِ التَّرْتِيبَ';st.pool=st.pool.concat(st.line);st.line=[];pendingFx={t:'bad'};SND.bad();render('#qcard .pool .wchip');announce('الجملة ليست صحيحة بعد');}
+    return;
+  }
+  if(act==='next'){
+    if(S.qi<l.qs.length-1){S.qi++;render('#qcard .opt, #qcard .pool .wchip');window.scrollTo(0,0);}
+    else finish();
+    return;
+  }
+});
+
+var $snd=document.getElementById('snd');
+var SPK_ON='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+var SPK_OFF='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+function updSnd(){$snd.innerHTML=prefs.sound?SPK_ON:SPK_OFF;$snd.setAttribute('aria-pressed',String(!!prefs.sound));$snd.setAttribute('aria-label',prefs.sound?'إيقاف الأصوات':'تشغيل الأصوات');}
+$snd.addEventListener('click',function(){prefs.sound=!prefs.sound;savePrefs();updSnd();if(prefs.sound){ac();SND.blip();}});
+updSnd();
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
+
+</body></html>
