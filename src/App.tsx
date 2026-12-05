@@ -148,7 +148,6 @@ function ReadingGameWorkspace({
   const [durationSeconds, setDurationSeconds] = useState<number>(5);
   const [remainingTime, setRemainingTime] = useState<number>(5);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [isTextsView, setIsTextsView] = useState<boolean>(false);
 
   // Settings State
   const [isMuted, setIsMuted] = useState<boolean>(false);
@@ -459,7 +458,6 @@ function ReadingGameWorkspace({
       return;
     }
     const nextItems = getAllOrderedItemsForLetter(letter, syllableFilter);
-    setIsTextsView(false);
     setCustomItems(null);
     setCurrentLetter(letter);
     currentIndexRef.current = 0;
@@ -470,7 +468,6 @@ function ReadingGameWorkspace({
 
   const handleSelectStage = (stage: LearningMode) => {
     const baseItems = getAllOrderedItemsForLetter(currentLetter, syllableFilter);
-    setIsTextsView(false);
     setCustomItems(null);
     const targetIdx = baseItems.findIndex((item) => item.type === stage);
     const resolvedIdx = targetIdx !== -1 ? targetIdx : 0;
@@ -482,7 +479,6 @@ function ReadingGameWorkspace({
 
   const handleSelectSyllableFilter = (filter: 'all' | 'sakina' | 'mushaddada' | 'al') => {
     const filteredItems = getAllOrderedItemsForLetter(currentLetter, filter);
-    setIsTextsView(false);
     setCustomItems(null);
     setSyllableFilter(filter);
     const targetIdx = filteredItems.findIndex((item) => item.type === 'syllable');
@@ -543,19 +539,6 @@ function ReadingGameWorkspace({
 
   const isPlayingRef = useRef<boolean>(isPlaying);
   isPlayingRef.current = isPlaying;
-
-  // Open the texts-reading view inside the app (header and side panel stay visible)
-  const openTexts = () => {
-    isPlayingRef.current = false;
-    setIsPlaying(false);
-    clearScheduledSpeech();
-    try {
-      window.speechSynthesis?.cancel();
-    } catch {
-      /* ignore */
-    }
-    setIsTextsView(true);
-  };
 
   const handleTogglePlay = useCallback(() => {
     const next = !isPlayingRef.current;
@@ -644,7 +627,6 @@ function ReadingGameWorkspace({
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (isTextsView) return;
 
       if (e.key === 'ArrowLeft') {
         handleNext(); // التالي (تقدم لليسار باتجاه القراءة العربية)
@@ -657,7 +639,7 @@ function ReadingGameWorkspace({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleNext, handlePrev, handleTogglePlay, isTextsView]);
+  }, [handleNext, handlePrev, handleTogglePlay]);
 
   return (
     <div
@@ -722,26 +704,10 @@ function ReadingGameWorkspace({
             isGuestMode={isGuestMode}
             allowedLetterIds={GUEST_ALLOWED_LETTER_IDS}
             onLockedLetterClick={(letter) => setLockedLetterPrompt(letter)}
-            onOpenTexts={openTexts}
-            isTextsView={isTextsView}
           />
 
-          {/* Texts reading view (inside the app, header and side panel stay) */}
-          {isTextsView && (
-            <div className="flex-1 w-full h-[78vh] lg:h-[calc(100vh-140px)] lg:min-h-[600px] lg:my-auto rounded-[2rem] overflow-hidden border-4 border-white bg-white/60 shadow-[0_10px_0_#b9dcf5,0_20px_34px_rgba(70,130,190,0.28)]">
-              <iframe
-                src="/nqra-wa-nafham.html?embed=1"
-                title={t.letterSelector.skillTexts}
-                className="w-full h-full border-0"
-              />
-            </div>
-          )}
-
           {/* Main Flashcard & Timer Column (In the center/left) */}
-          <div
-            className="flex-1 w-full flex flex-col justify-center items-center"
-            style={isTextsView ? { display: 'none' } : undefined}
-          >
+          <div className="flex-1 w-full flex flex-col justify-center items-center">
             {/* Custom practice alert banner */}
             {customItems && (
               <div className="w-full max-w-xl bg-rose-100 border border-rose-300 text-rose-900 rounded-2xl px-4 py-1.5 mb-2 text-xs font-black flex items-center justify-between gap-2 shadow-xs">
