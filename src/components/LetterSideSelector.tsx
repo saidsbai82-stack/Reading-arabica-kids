@@ -49,7 +49,7 @@ export const LetterSideSelector: React.FC<LetterSideSelectorProps> = ({
 
       {/* Drawer / Sidebar container */}
       <aside
-        className={`fixed top-0 bottom-0 right-0 z-50 w-72 sm:w-80 bg-white/95 backdrop-blur-md border-s-4 border-white shadow-2xl p-4 flex flex-col transition-transform duration-300 lg:static lg:w-72 xl:w-80 lg:shadow-[0_10px_0_#b9dcf5,0_20px_34px_rgba(70,130,190,0.28)] lg:rounded-[2rem] lg:border-4 lg:my-auto lg:h-[calc(100vh-140px)] lg:max-h-[640px] ${
+        className={`fixed top-0 bottom-0 right-0 z-50 w-72 sm:w-80 bg-white/95 backdrop-blur-md border-s-4 border-white shadow-2xl p-4 flex flex-col transition-transform duration-300 lg:static lg:w-72 xl:w-80 lg:shadow-[0_10px_0_#b9dcf5,0_20px_34px_rgba(70,130,190,0.28)] lg:rounded-[2rem] lg:border-4 lg:my-auto lg:h-auto overflow-y-auto lg:overflow-visible ${
           isOpen ? 'translate-x-0' : 'translate-x-full lg:translate-x-0'
         }`}
       >
@@ -158,7 +158,7 @@ export const LetterSideSelector: React.FC<LetterSideSelectorProps> = ({
           </span>
         </div>
 
-        <div className="flex-1 overflow-y-auto py-3 px-1 scrollbar-thin scrollbar-thumb-amber-300">
+        <div className="flex-1 min-h-[300px] overflow-y-auto lg:overflow-visible lg:flex-none py-3 px-1 scrollbar-thin scrollbar-thumb-amber-300">
           <div className="grid grid-cols-4 sm:grid-cols-4 gap-2">
             {ARABIC_LETTERS.map((letter) => {
               const isSelected = currentLetter.id === letter.id;
