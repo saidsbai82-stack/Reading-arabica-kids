@@ -80,6 +80,7 @@ export interface AppTranslations {
     skillTanween: string;
     skillSyllable: string;
     skillWord: string;
+    skillTexts: string;
     alphabetHeading: string;
     sunLetter: string;
     moonLetter: string;
@@ -446,6 +447,7 @@ export const TRANSLATIONS: Record<UiLanguage, AppTranslations> = {
       skillTanween: 'التنوين',
       skillSyllable: 'مقطع صوتي 🧩',
       skillWord: 'قراءة كلمات 📖',
+      skillTexts: 'قراءة نصوص',
       alphabetHeading: 'الحروف الهجائية:',
       sunLetter: '☀️ حرف شمسي',
       moonLetter: '🌙 حرف قمري',
@@ -860,6 +862,7 @@ export const TRANSLATIONS: Record<UiLanguage, AppTranslations> = {
       skillTanween: 'Tanween',
       skillSyllable: 'Syllables 🧩',
       skillWord: 'Read Words 📖',
+      skillTexts: 'Read Texts',
       alphabetHeading: 'Arabic Alphabet:',
       sunLetter: '☀️ Sun Letter',
       moonLetter: '🌙 Moon Letter',
@@ -1273,6 +1276,7 @@ export const TRANSLATIONS: Record<UiLanguage, AppTranslations> = {
       skillTanween: 'Tanween',
       skillSyllable: 'Sílabas 🧩',
       skillWord: 'Leer palabras 📖',
+      skillTexts: 'Leer textos',
       alphabetHeading: 'Alfabeto árabe:',
       sunLetter: '☀️ Letra solar',
       moonLetter: '🌙 Letra lunar',
@@ -1686,6 +1690,7 @@ export const TRANSLATIONS: Record<UiLanguage, AppTranslations> = {
       skillTanween: 'Tanween',
       skillSyllable: 'Syllabes 🧩',
       skillWord: 'Lire des mots 📖',
+      skillTexts: 'Lire des textes',
       alphabetHeading: 'Alphabet arabe :',
       sunLetter: '☀️ Lettre solaire',
       moonLetter: '🌙 Lettre lunaire',
