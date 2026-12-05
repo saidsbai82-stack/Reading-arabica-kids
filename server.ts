@@ -937,6 +937,13 @@ async function startServer() {
   });
 
   // Mount Vite middlewares in development, or serve static dist in production (Cloud Run)
+  // Digital Asset Links for the Android app (Google Play). express.static ignores
+  // dot-folders such as /.well-known, so this file needs its own route.
+  app.get('/.well-known/assetlinks.json', (_req: Request, res: Response) => {
+    res.type('application/json');
+    res.sendFile(path.resolve(ROOT_DIR, 'public', '.well-known', 'assetlinks.json'), { dotfiles: 'allow' });
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       server: { middlewareMode: true },
