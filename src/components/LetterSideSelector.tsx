@@ -21,8 +21,6 @@ interface LetterSideSelectorProps {
   isGuestMode?: boolean;
   allowedLetterIds?: ReadonlySet<string>;
   onLockedLetterClick?: (letter: LetterData) => void;
-  onOpenTexts?: () => void;
-  isTextsView?: boolean;
 }
 
 export const LetterSideSelector: React.FC<LetterSideSelectorProps> = ({
@@ -36,8 +34,6 @@ export const LetterSideSelector: React.FC<LetterSideSelectorProps> = ({
   isGuestMode = false,
   allowedLetterIds,
   onLockedLetterClick,
-  onOpenTexts,
-  isTextsView = false,
 }) => {
   const { lang, t } = useLanguage();
 
@@ -266,21 +262,12 @@ export const LetterSideSelector: React.FC<LetterSideSelectorProps> = ({
         </div>
 
         {/* Texts reading entry */}
-        <button
-          type="button"
-          onClick={() => {
-            onOpenTexts?.();
-            if (window.innerWidth < 1024) onClose();
-          }}
-          aria-pressed={isTextsView}
-          className={`mt-2 block w-full py-2.5 px-3 rounded-2xl text-sm font-extrabold text-center cursor-pointer transition ${
-            isTextsView
-              ? 'btn-tactile-green text-white'
-              : 'bg-sky-50 hover:bg-amber-100 text-slate-700 border-2 border-sky-100 shadow-[0_3px_0_#cfe8fa] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none'
-          }`}
+        <a
+          href="/nqra-wa-nafham.html"
+          className="mt-2 block w-full py-2.5 px-3 rounded-2xl text-sm font-extrabold text-center text-white btn-tactile-green cursor-pointer"
         >
           {t.letterSelector.skillTexts}
-        </button>
+        </a>
       </aside>
     </>
   );
