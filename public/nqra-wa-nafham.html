@@ -522,7 +522,7 @@ var EXTRA=[
 ];
 LESSONS.forEach(function(l){if(ARTMAP[l.id])l.art=ARTMAP[l.id];});
 (function(){var ri=LESSONS.findIndex(function(l){return l.id==='review';});if(ri<0)ri=LESSONS.length;LESSONS.splice.apply(LESSONS,[ri,0].concat(EXTRA));})();
-LESSONS.forEach(function(l,i){l.label='النَّصُّ '+(i+1);l.audio='/audio/texts/text-'+(i+1);});
+LESSONS.forEach(function(l,i){l.label='النَّصُّ '+(i+1);l.audio='/audio/text/text-'+(i+1);});
 </script>
 
 <script>
@@ -830,7 +830,7 @@ function finish(){
   $stars.classList.remove('bump');void $stars.offsetWidth;$stars.classList.add('bump');
   announce('انتهى النص. حصلت على '+stars+' نجوم');
 }
-/* recorded reading: /audio/texts/text-N.(mp3|m4a|wav|ogg) */
+/* recorded reading: /audio/text/text-N.(mp3|m4a|wav|ogg) */
 var AUD=null,AUDTO=0;
 function setPlayingUI(on,msg){
   var b=document.querySelector('[data-act="speak"]');if(!b)return;
