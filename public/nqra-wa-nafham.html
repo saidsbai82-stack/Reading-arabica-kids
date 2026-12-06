@@ -937,6 +937,17 @@ route();
 <script>
 /* ---------- Keep fullscreen between pages ---------- */
 (function(){
+  /* إلا كانت الصفحة مفتوحة داخل الصفحة الرئيسية (iframe) فملء الشاشة باقي، ما كنحتاجو والو هنا */
+  if(window.parent!==window){
+    document.addEventListener('click',function(e){
+      var a=e.target&&e.target.closest?e.target.closest('a.backl'):null;
+      if(a){
+        e.preventDefault();
+        try{window.parent.postMessage({type:'close-reader'},location.origin);}catch(err){}
+      }
+    },true);
+    return;
+  }
   var FLAG='wantFullscreen';
   var leaving=false;
   window.addEventListener('pagehide',function(){leaving=true;});
@@ -968,7 +979,11 @@ route();
   // If the user exits fullscreen on purpose (Esc / exit button), forget the choice.
   document.addEventListener('fullscreenchange',function(){
     if(!document.fullscreenElement&&!leaving){
-      try{localStorage.removeItem(FLAG);}catch(e){}
+      setTimeout(function(){
+        if(!leaving&&!document.fullscreenElement&&document.visibilityState==='visible'){
+          try{localStorage.removeItem(FLAG);}catch(e){}
+        }
+      },600);
     }
   });
 })();
