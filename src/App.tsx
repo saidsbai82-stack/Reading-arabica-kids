@@ -1084,6 +1084,15 @@ export default function App() {
     }
   }, [isAuthorized, isGuestTrial]);
 
+  // نخبرو صفحة النصوص (nqra-wa-nafham.html) واش المستعمل مفعّل ولا فالوضع المجاني
+  useEffect(() => {
+    try {
+      localStorage.setItem('baraem_access_v1', isAuthorized ? 'full' : 'guest');
+    } catch {
+      // Ignore storage errors
+    }
+  }, [isAuthorized]);
+
   const handleSignOut = useCallback(async () => {
     stopActiveAudio();
     setIsAdminModalOpen(false);
