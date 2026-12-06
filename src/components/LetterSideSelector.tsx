@@ -8,6 +8,7 @@ import { ARABIC_LETTERS, LetterData, LearningMode } from '../data/arabicCurricul
 import { Check, Lock, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { LetterBoardButton } from './LetterBoardButton';
+import { ChallengeButton } from './ChallengeButton';
 
 interface LetterSideSelectorProps {
   currentLetter: LetterData;
@@ -150,6 +151,14 @@ export const LetterSideSelector: React.FC<LetterSideSelectorProps> = ({
 
           {/* زر قراءة لوحة الحروف (المشروع الثاني) */}
           <LetterBoardButton
+            onOpen={() => {
+              if (window.innerWidth < 1024) onClose();
+            }}
+          />
+
+          {/* زر التحدي (المشروع الثاني) */}
+          <ChallengeButton
+            letter={currentLetter.isolated}
             onOpen={() => {
               if (window.innerWidth < 1024) onClose();
             }}
