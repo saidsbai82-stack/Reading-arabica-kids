@@ -44,7 +44,13 @@
       // أي دخول/خروج من ملء الشاشة (بأي زر فالتطبيق) كيتسجل أوتوماتيكياً
       function onChange() {
         if (fsEl()) setFlag(true);
-        else if (!leaving) setFlag(false); // خروج متعمد (Esc أو زر الخروج)
+        else if (!leaving) {
+          // خروج متعمد (Esc أو زر الخروج). كنتسناو شوية: إلا كانت الصفحة كتتبدل
+          // المتصفح كيخرج من ملء الشاشة قبل ما تتسد الصفحة، وما خاصناش نمسحو العلامة
+          setTimeout(function () {
+            if (!leaving && !fsEl() && document.visibilityState === 'visible') setFlag(false);
+          }, 600);
+        }
       }
       document.addEventListener('fullscreenchange', onChange);
       document.addEventListener('webkitfullscreenchange', onChange);
@@ -70,6 +76,65 @@
         };
         document.addEventListener('click', once);
         document.addEventListener('touchend', once);
+      }
+
+      /* ---- فتح صفحة النصوص داخل نفس الصفحة، باش ملء الشاشة ما يتقطعش ---- */
+      var READER_RE = /nqra-wa-nafham\.html$/;
+      var reader = null;
+
+      function openReader(url) {
+        if (reader) return;
+        var f = document.createElement('iframe');
+        f.src = url;
+        f.setAttribute('allow', 'fullscreen; autoplay');
+        f.title = 'نقرأ ونفهم';
+        f.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;border:0;z-index:2147483000;background:#e4f4fd';
+        document.body.appendChild(f);
+        reader = f;
+        try { history.pushState({ reader: 1 }, ''); } catch (e) {}
+      }
+      function closeReader() {
+        if (!reader) return;
+        if (reader.parentNode) reader.parentNode.removeChild(reader);
+        reader = null;
+      }
+
+      // زر الرجوع ديال الهاتف/المتصفح كيسد صفحة النصوص ويرجع للرئيسية
+      window.addEventListener('popstate', function () { if (reader) closeReader(); });
+
+      // زر "قراءة الحروف" داخل صفحة النصوص كيبعث رسالة باش تتسد
+      window.addEventListener('message', function (e) {
+        if (e.origin !== location.origin) return;
+        if (e.data && e.data.type === 'close-reader') {
+          if (history.state && history.state.reader) history.back();
+          else closeReader();
+        }
+      });
+
+      // إلا كنا فملء الشاشة وضغط المستعمل على رابط النصوص: نفتحوه داخل نفس الصفحة
+      document.addEventListener('click', function (e) {
+        if (!fsEl() || reader) return;
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var u;
+        try { u = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+        if (u.origin !== location.origin || !READER_RE.test(u.pathname)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        openReader(u.href);
+      }, true);
+
+      // احتياط: إلا كان الانتقال بالكود (window.location) وماشي برابط
+      if (window.navigation && window.navigation.addEventListener) {
+        window.navigation.addEventListener('navigate', function (e) {
+          if (!fsEl() || reader || !e.cancelable || e.navigationType === 'traverse') return;
+          var u;
+          try { u = new URL(e.destination.url); } catch (err) { return; }
+          if (u.origin === location.origin && READER_RE.test(u.pathname)) {
+            e.preventDefault();
+            openReader(u.href);
+          }
+        });
       }
     })();
     </script>
