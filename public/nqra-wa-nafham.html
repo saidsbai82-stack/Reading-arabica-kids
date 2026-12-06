@@ -80,6 +80,10 @@ a{color:inherit}
 .f3{left:-6px;top:-12px;transform:rotate(-14deg)}
 .cta3d{grid-area:cta;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:66px;border:0;border-radius:26px;background:linear-gradient(var(--yellow-top),var(--yellow));color:var(--on-yellow);font:800 clamp(18px,4.6vw,25px)/1.4 var(--ui);box-shadow:0 7px 0 var(--yellow-lip);cursor:pointer;padding:10px 20px;position:relative;top:0;transition:top .08s,box-shadow .08s}
 .cta3d:active{top:5px;box-shadow:0 2px 0 var(--yellow-lip)}
+.lcard.locked{filter:grayscale(.85);opacity:.78}
+.lcard.locked .lockb{position:absolute;top:10px;inset-inline-start:10px;width:36px;height:36px;border-radius:50%;background:#fff;color:#8a5a00;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+#locktoast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);max-width:min(92vw,520px);padding:14px 20px;border-radius:20px;background:#0e3a63;color:#fff;font-weight:700;line-height:1.7;text-align:center;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+#locktoast.on{opacity:1;transform:translate(-50%,0)}
 .tip{position:relative;z-index:1;display:flex;align-items:center;gap:14px;margin-top:30px;padding:14px 20px;background:#fdf6c8;border:3px solid #fff;border-radius:26px;box-shadow:0 5px 0 #f1da79;color:#6b4e00;font-weight:700;font-size:clamp(16px,3.6vw,19px)}
 .tip svg{flex:none}
 .prog{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;background:#fff;border-radius:28px;padding:18px 24px;margin-top:22px;box-shadow:0 6px 0 #a9d0e8}
@@ -523,6 +527,19 @@ var EXTRA=[
 LESSONS.forEach(function(l){if(ARTMAP[l.id])l.art=ARTMAP[l.id];});
 (function(){var ri=LESSONS.findIndex(function(l){return l.id==='review';});if(ri<0)ri=LESSONS.length;LESSONS.splice.apply(LESSONS,[ri,0].concat(EXTRA));})();
 LESSONS.forEach(function(l,i){l.label='النَّصُّ '+(i+1);l.audio='/audio/text/text-'+(i+1);});
+/* ---- الوضع المجاني: النص 1 والنص 2 فقط مفتوحين، والباقي مقفول إلى ما كانش المستعمل مفعّل ---- */
+var FREE_IDS=LESSONS.slice(0,2).map(function(l){return l.id;});
+function isFullAccess(){try{return localStorage.getItem('baraem_access_v1')==='full';}catch(e){return false;}}
+function isLocked(l){return !isFullAccess()&&FREE_IDS.indexOf(l.id)<0;}
+var LOCK_SVG='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+var lockTO=0;
+function showLock(){
+  var t=document.getElementById('locktoast');
+  if(!t){t=document.createElement('div');t.id='locktoast';t.setAttribute('role','status');document.body.appendChild(t);}
+  t.textContent='هَذَا النَّصُّ مُتَاحٌ فِي النُّسْخَةِ الْكَامِلَةِ فَقَطْ. سَجِّلِ الدُّخُولَ بِحِسَابٍ مُفَعَّلٍ لِفَتْحِ كُلِّ النُّصُوصِ.';
+  t.classList.add('on');
+  clearTimeout(lockTO);lockTO=setTimeout(function(){t.classList.remove('on');},3800);
+}
 </script>
 
 <script>
@@ -651,7 +668,10 @@ function updateHeader(){$stars.innerHTML=star(true,30)+'<span>'+ar(totalStars())
 function lessonCard(l,nextId){
   var pr=progress[l.id];
   var foot=pr?'<span>مُنْجَزٌ</span>'+starRow(pr.stars,22):'<span>'+ar(l.qs.length)+' أَسْئِلَةٍ</span>';
-  return '<a class="lcard t'+l.tint+'" href="#lesson-'+l.id+'">'+
+  var lk=isLocked(l);
+  if(lk)foot='<span>مُتَاحٌ فِي النُّسْخَةِ الْكَامِلَةِ</span>';
+  return '<a class="lcard t'+l.tint+(lk?' locked':'')+'" href="#lesson-'+l.id+'"'+(lk?' aria-disabled="true"':'')+'>'+
+    (lk?'<span class="lockb">'+LOCK_SVG+'</span>':'')+
     '<span class="lbox">'+art((l.art||[])[0],84)+'</span>'+
     '<span class="pill">'+l.label+'</span><h3>'+l.title+'</h3>'+
     '<div class="lfoot">'+foot+(l.id===nextId&&!pr?'<span class="next">التَّالِي</span>':'')+'</div></a>';
@@ -662,8 +682,11 @@ var FLOWERS=[[40,100,'#ff7bac'],[112,108,'#fbd53a'],[192,98,'#fb923c'],[262,108,
 var HILLS='<svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 60C50 20 110 30 170 55S300 25 400 50V130H0Z" fill="#9af0b8"/><path d="M0 92C70 56 150 86 230 70S350 60 400 86V130H0Z" fill="#4ade80"/>'+FLOWERS+'</svg>';
 function homeHTML(){
   var done=doneCount(),n=LESSONS.length;
-  var nextL=LESSONS.filter(function(l){return !progress[l.id];})[0]||LESSONS[0];
-  var cta=done===0?'اِبْدَأِ الْآنَ':done<n?'النَّصُّ التَّالِي: '+nextL.title:'أَعِدْ مِنَ الْبِدَايَةِ';
+  var avail=LESSONS.filter(function(l){return !isLocked(l);});
+  var pend=avail.filter(function(l){return !progress[l.id];});
+  var nextL=pend[0]||avail[0];
+  var cta=done===0?'اِبْدَأِ الْآنَ':pend.length?'النَّصُّ التَّالِي: '+nextL.title:'أَعِدْ مِنَ الْبِدَايَةِ';
+  var guestTip=isFullAccess()?'':'<div class="tip"><span>'+LOCK_SVG+'</span><span>الْوَضْعُ الْمَجَّانِيُّ: النَّصُّ ١ وَالنَّصُّ ٢ فَقَطْ. سَجِّلِ الدُّخُولَ بِحِسَابٍ مُفَعَّلٍ لِفَتْحِ بَاقِي النُّصُوصِ.</span></div>';
   var cards=LESSONS.map(function(l){return lessonCard(l,nextL.id);}).join('');
   var pct=Math.round(done/n*100);
   var resetBlock=S.confirmReset
@@ -683,6 +706,7 @@ function homeHTML(){
      '<span class="fl f1">'+art('ball',48)+'</span><span class="fl f2">'+art('cat',46)+'</span><span class="fl f3 hide-s">'+art('book',44)+'</span></div>'+
     '<button class="cta3d" data-act="open" data-id="'+nextL.id+'"><span>'+cta+'</span>'+play+'</button>'+
    '</section>'+
+   guestTip+
    '<div class="tip">'+mega+'<span>نَصِيحَةٌ: اِقْرَأِ النَّصَّ مَرَّتَيْنِ قَبْلَ الْأَسْئِلَةِ.</span></div>'+
    '<div class="prog" id="lessons"><div class="txt"><b>أَنْجَزْتَ '+ar(done)+' مِنْ '+ar(n)+' نُصُوصٍ</b>'+
      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+done+'"><i style="width:'+pct+'%"></i></div></div>'+
@@ -787,7 +811,7 @@ function quizHTML(){
 function resultHTML(){
   var r=S.result,l=S.lesson;
   var msg=r.stars===3?'مُمْتَازٌ! أَحْسَنْتَ يَا بَطَلُ':r.stars===2?'جَيِّدٌ جِدًّا! وَاصِلْ':'أَنْهَيْتَ النَّصَّ! حَاوِلْ مَرَّةً أُخْرَى لِتَنَالَ نُجُومًا أَكْثَرَ';
-  var idx=LESSONS.indexOf(l),nl=LESSONS[idx+1];
+  var idx=LESSONS.indexOf(l),nl=LESSONS[idx+1];if(nl&&isLocked(nl))nl=null;
   return '<div class="wrap narrow page"><section class="card result">'+
    banner(l)+'<div class="stars" aria-hidden="true">'+star(r.stars>0,56)+star(r.stars>1,56)+star(r.stars>2,56)+'</div>'+
    '<h1>'+msg+'</h1>'+
@@ -867,6 +891,7 @@ function route(){
   var m=/^#lesson-(.+)$/.exec(location.hash||'');
   if(m){
     var l=LESSONS.filter(function(x){return x.id===m[1];})[0];
+    if(l&&isLocked(l)){showLock();try{history.replaceState(null,'','#home');}catch(e){}S={view:'home'};render();window.scrollTo(0,0);return;}
     if(l){openLesson(l);return;}
   }
   S={view:'home'};render();window.scrollTo(0,0);
