@@ -21,15 +21,19 @@ const LABELS: Record<string, { title: string; loading: string }> = {
 interface ChallengeButtonProps {
   /** الحرف الحالي (isolated)، التحدي كيتبنى عليه */
   letter?: string;
+  /** واش المستعمل عندو وصول كامل (مسجل ومفعّل) فالتطبيق الأول */
+  fullAccess?: boolean;
   onOpen?: () => void;
 }
 
-export const ChallengeButton: React.FC<ChallengeButtonProps> = ({ letter = 'أ', onOpen }) => {
+export const ChallengeButton: React.FC<ChallengeButtonProps> = ({ letter = 'أ', fullAccess = false, onOpen }) => {
   const { lang } = useLanguage();
   const label = LABELS[lang] || LABELS.ar;
   const [isOpen, setIsOpen] = useState(false);
   const [src, setSrc] = useState('');
   const frameRef = useRef<HTMLIFrameElement | null>(null);
+  const fullAccessRef = useRef(fullAccess);
+  fullAccessRef.current = fullAccess;
 
   const open = () => {
     onOpen?.();
@@ -62,6 +66,13 @@ export const ChallengeButton: React.FC<ChallengeButtonProps> = ({ letter = 'أ',
       if (e.origin !== SITE) return;
       if (frameRef.current && e.source !== frameRef.current.contentWindow) return;
       if (e.data && e.data.type === 'close-quiz') close();
+      // النافذة كتسول واش المستعمل مفعّل: كنجاوبوها باش ما يعاودش تسجيل الدخول
+      if (e.data && e.data.type === 'embed-ready') {
+        frameRef.current?.contentWindow?.postMessage(
+          { type: 'access', fullAccess: fullAccessRef.current },
+          SITE
+        );
+      }
     };
     window.addEventListener('popstate', onPop);
     window.addEventListener('keydown', onKey);

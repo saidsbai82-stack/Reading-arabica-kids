@@ -151,6 +151,7 @@ export const LetterSideSelector: React.FC<LetterSideSelectorProps> = ({
 
           {/* زر قراءة لوحة الحروف (المشروع الثاني) */}
           <LetterBoardButton
+            fullAccess={!isGuestMode}
             onOpen={() => {
               if (window.innerWidth < 1024) onClose();
             }}
@@ -159,6 +160,7 @@ export const LetterSideSelector: React.FC<LetterSideSelectorProps> = ({
           {/* زر التحدي (المشروع الثاني) */}
           <ChallengeButton
             letter={currentLetter.isolated}
+            fullAccess={!isGuestMode}
             onOpen={() => {
               if (window.innerWidth < 1024) onClose();
             }}

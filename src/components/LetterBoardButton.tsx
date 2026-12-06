@@ -3,13 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LayoutGrid, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 // لوحة الحروف (المشروع الثاني) في وضع embed: كتبان غير لوحة الحروف وشريط الحروف
-const BOARD_URL = 'https://alifba1.onrender.com/?embed=1';
+const SITE = 'https://alifba1.onrender.com';
+const BOARD_URL = `${SITE}/?embed=1`;
 
 const LABELS: Record<string, { title: string; close: string; loading: string }> = {
   ar: { title: 'قراءة لوحة الحروف', close: 'إغلاق', loading: 'جارٍ التحميل...' },
@@ -19,13 +20,18 @@ const LABELS: Record<string, { title: string; close: string; loading: string }> 
 };
 
 interface LetterBoardButtonProps {
+  /** واش المستعمل عندو وصول كامل (مسجل ومفعّل) فالتطبيق الأول */
+  fullAccess?: boolean;
   onOpen?: () => void;
 }
 
-export const LetterBoardButton: React.FC<LetterBoardButtonProps> = ({ onOpen }) => {
+export const LetterBoardButton: React.FC<LetterBoardButtonProps> = ({ fullAccess = false, onOpen }) => {
   const { lang } = useLanguage();
   const label = LABELS[lang] || LABELS.ar;
   const [isOpen, setIsOpen] = useState(false);
+  const frameRef = useRef<HTMLIFrameElement | null>(null);
+  const fullAccessRef = useRef(fullAccess);
+  fullAccessRef.current = fullAccess;
 
   const open = () => {
     onOpen?.();
@@ -52,11 +58,24 @@ export const LetterBoardButton: React.FC<LetterBoardButtonProps> = ({ onOpen }) 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') close();
     };
+    // اللوحة كتسول واش المستعمل مفعّل: كنجاوبوها باش ما يعاودش تسجيل الدخول
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== SITE) return;
+      if (frameRef.current && e.source !== frameRef.current.contentWindow) return;
+      if (e.data && e.data.type === 'embed-ready') {
+        frameRef.current?.contentWindow?.postMessage(
+          { type: 'access', fullAccess: fullAccessRef.current },
+          SITE
+        );
+      }
+    };
     window.addEventListener('popstate', onPop);
     window.addEventListener('keydown', onKey);
+    window.addEventListener('message', onMessage);
     return () => {
       window.removeEventListener('popstate', onPop);
       window.removeEventListener('keydown', onKey);
+      window.removeEventListener('message', onMessage);
     };
   }, [isOpen, close]);
 
@@ -96,6 +115,7 @@ export const LetterBoardButton: React.FC<LetterBoardButtonProps> = ({ onOpen }) 
                 {label.loading}
               </div>
               <iframe
+                ref={frameRef}
                 src={BOARD_URL}
                 title={label.title}
                 allow="fullscreen; autoplay"
