@@ -19,6 +19,61 @@
   </head>
   <body class="bg-sky-200 text-slate-900 antialiased font-sans select-none min-h-screen overflow-x-hidden">
     <div id="root"></div>
+
+    <!-- تذكّر وضع ملء الشاشة بين الصفحات (يخدم مع nqra-wa-nafham.html) -->
+    <script>
+    (function () {
+      var FLAG = 'wantFullscreen';
+      var leaving = false;
+      window.addEventListener('pagehide', function () { leaving = true; });
+      window.addEventListener('beforeunload', function () { leaving = true; });
+
+      function fsEl() {
+        return document.fullscreenElement || document.webkitFullscreenElement || null;
+      }
+      function setFlag(on) {
+        try {
+          if (on) localStorage.setItem(FLAG, '1');
+          else localStorage.removeItem(FLAG);
+        } catch (e) {}
+      }
+      function wanted() {
+        try { return localStorage.getItem(FLAG) === '1'; } catch (e) { return false; }
+      }
+
+      // أي دخول/خروج من ملء الشاشة (بأي زر فالتطبيق) كيتسجل أوتوماتيكياً
+      function onChange() {
+        if (fsEl()) setFlag(true);
+        else if (!leaving) setFlag(false); // خروج متعمد (Esc أو زر الخروج)
+      }
+      document.addEventListener('fullscreenchange', onChange);
+      document.addEventListener('webkitfullscreenchange', onChange);
+
+      // ملي كيرجع المستعمل من صفحة النصوص: أول لمسة كترجّع ملء الشاشة
+      function reenter() {
+        if (!wanted() || fsEl()) return;
+        var el = document.documentElement;
+        var req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) {
+          try {
+            var p = req.call(el);
+            if (p && p.catch) p.catch(function () {});
+          } catch (e) {}
+        }
+      }
+      if (wanted()) {
+        var once = function () {
+          document.removeEventListener('click', once);
+          document.removeEventListener('touchend', once);
+          // نستعمل مرحلة bubble باش ما نتعارضوش مع زر ملء الشاشة ديال التطبيق
+          setTimeout(reenter, 0);
+        };
+        document.addEventListener('click', once);
+        document.addEventListener('touchend', once);
+      }
+    })();
+    </script>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
